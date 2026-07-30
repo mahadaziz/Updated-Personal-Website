@@ -27,6 +27,18 @@ export const projects = [
         isFullWidth: true,
     },
     {
+        title: 'Rental Booking System',
+        description:
+            'Spring Boot 4.1 and Java 25 booking API that solves two different concurrency problems with two different mechanisms: double-booking a single unit is blocked by a Postgres GiST exclusion constraint over a generated tstzrange, letting the database arbitrate instead of a race-prone read-then-insert check, while overselling a shared pool uses JPA @Version optimistic locking with bounded retry. Half-open [start, end) ranges keep back-to-back bookings legal, deadlocked inserts retry with jittered backoff, and RFC 7807 responses separate a settled 409 conflict from unresolved 503 contention. Flyway owns the schema with Hibernate limited to validation, and latch-gated 16- and 20-thread race tests run against real Postgres 17 through Testcontainers, since H2 cannot enforce the constraint the design rests on. Shipped as a two-stage container to Fly.io on Neon Postgres behind HTTP Basic, with GitHub Actions running the suite on every push.',
+        image: '/images/projects/rental-booking-system.png',
+        status: {
+            text: 'View Source',
+            link: 'https://github.com/mahadaziz/Rental-Booking-System',
+            icon: 'icon-[tabler--arrow-right]',
+        },
+        isFeatured: true,
+    },
+    {
         title: 'Journey AI',
         description:
             'Full-stack AI writing assistant built with Next.js, Flask, and MongoDB, iterating on UX through user testing. Integrated Falcon-7B via the Hugging Face Inference API for context-aware suggestions, tuning prompts through systematic evaluation. Built dynamic D3.js visualizations to transform user-uploaded datasets into interactive graphs, and implemented NextAuth.js with OAuth providers for secure session management.',

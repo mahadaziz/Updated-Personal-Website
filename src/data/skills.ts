@@ -33,6 +33,7 @@ export const skills = [
         items: [
             { name: 'Node.js', icon: 'icon-[simple-icons--nodedotjs]' },
             { name: 'Express.js', icon: 'icon-[simple-icons--express]' },
+            { name: 'Spring Boot', icon: 'icon-[simple-icons--springboot]' },
             { name: 'Flask', icon: 'icon-[simple-icons--flask]' },
             { name: 'Django', icon: 'icon-[simple-icons--django]' },
             { name: 'GraphQL', icon: 'icon-[simple-icons--graphql]' },
@@ -45,6 +46,7 @@ export const skills = [
         description: 'Relational and document data stores I have shipped to production.',
         items: [
             { name: 'PostgreSQL', icon: 'icon-[simple-icons--postgresql]' },
+            { name: 'Flyway', icon: 'icon-[simple-icons--flyway]' },
             { name: 'MongoDB', icon: 'icon-[simple-icons--mongodb]' },
             { name: 'MySQL', icon: 'icon-[simple-icons--mysql]' },
             { name: 'IBM Db2', icon: 'icon-[simple-icons--ibm]' },
@@ -60,6 +62,7 @@ export const skills = [
             { name: 'AWS', icon: 'icon-[simple-icons--amazonwebservices]' },
             { name: 'Azure', icon: 'icon-[simple-icons--microsoftazure]' },
             { name: 'Oracle Cloud', icon: 'icon-[simple-icons--oracle]' },
+            { name: 'Fly.io', icon: 'icon-[simple-icons--flydotio]' },
             { name: 'Linux', icon: 'icon-[simple-icons--linux]' },
             { name: 'Jenkins', icon: 'icon-[simple-icons--jenkins]' },
             { name: 'GitHub Actions', icon: 'icon-[simple-icons--githubactions]' },
@@ -78,6 +81,7 @@ export const skills = [
         description: 'Unit and integration testing frameworks I work with.',
         items: [
             { name: 'JUnit', icon: 'icon-[simple-icons--junit5]' },
+            { name: 'Testcontainers', icon: 'icon-[simple-icons--docker]' },
             { name: 'Jest', icon: 'icon-[simple-icons--jest]' },
         ],
     },
