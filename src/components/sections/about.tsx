@@ -17,7 +17,7 @@ export const About = () => {
                     workflows that help ship it. For over three years at Evertz Microsystems I built tools that
                     broadcasters use to monitor and control live video, from React/TypeScript editors and an Electron
                     desktop app down to the async Python drivers that talk to the hardware. I merged 140 pull requests
-                    across 8 repositories, owned a hardware integration end to end, and grew its driver&apos;s test
+                    across 7 repositories, owned a hardware integration end to end, and grew its driver&apos;s test
                     suite from 1 test to 83. Outside of work I build open-source AI tooling, like a Claude Code workflow
                     that takes issues to reviewed pull requests and a local-LLM pipeline that writes grounded work logs,
                     alongside backend projects on concurrency and distributed systems. I enjoy following a bug from a

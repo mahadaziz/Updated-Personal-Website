@@ -41,8 +41,8 @@ const HomePage = () => {
                     </div>
                     <p className="text-md text-muted-foreground">
                         Full-stack developer (React, TypeScript, Python) who builds real-time software and the AI agent
-                        workflows that help ship it. Most recently a Software Developer at Evertz Microsystems, where I
-                        merged 140+ pull requests across live broadcast video tools.
+                        workflows that help ship it. Most recently a Junior Software Engineer at Evertz Microsystems,
+                        where I merged 140 pull requests across live broadcast video tools.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
                         <a href="/MahadAzizResume.pdf" download>
