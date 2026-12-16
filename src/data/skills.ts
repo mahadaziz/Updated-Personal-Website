@@ -17,12 +17,26 @@ export const skills = [
         ],
     },
     {
+        title: 'AI & Agents',
+        description: 'Agent workflows, local and hosted LLMs, and the checks that keep their output honest.',
+        items: [
+            { name: 'Claude Code (skills, subagents, MCP)', icon: 'icon-[simple-icons--claude]' },
+            { name: 'GitHub Copilot', icon: 'icon-[simple-icons--githubcopilot]' },
+            { name: 'Ollama (Llama 3.2)', icon: 'icon-[simple-icons--ollama]' },
+            { name: 'Hugging Face', icon: 'icon-[simple-icons--huggingface]' },
+            { name: 'Chrome DevTools Protocol', icon: 'icon-[simple-icons--googlechrome]' },
+        ],
+    },
+    {
         title: 'Frontend',
         description: 'Frameworks and libraries used to build modern, responsive user interfaces.',
         items: [
             { name: 'React', icon: 'icon-[simple-icons--react]' },
             { name: 'Next.js', icon: 'icon-[simple-icons--nextdotjs]' },
+            { name: 'Redux', icon: 'icon-[simple-icons--redux]' },
+            { name: 'Electron', icon: 'icon-[simple-icons--electron]' },
             { name: 'D3.js', icon: 'icon-[simple-icons--d3dotjs]' },
+            { name: 'WebRTC', icon: 'icon-[simple-icons--webrtc]' },
             { name: 'Tailwind CSS', icon: 'icon-[simple-icons--tailwindcss]' },
             { name: 'Adobe CEP / ExtendScript', icon: 'icon-[simple-icons--adobe]' },
         ],
@@ -34,6 +48,7 @@ export const skills = [
             { name: 'Node.js', icon: 'icon-[simple-icons--nodedotjs]' },
             { name: 'Express.js', icon: 'icon-[simple-icons--express]' },
             { name: 'Spring Boot', icon: 'icon-[simple-icons--springboot]' },
+            { name: 'FastAPI', icon: 'icon-[simple-icons--fastapi]' },
             { name: 'Flask', icon: 'icon-[simple-icons--flask]' },
             { name: 'Django', icon: 'icon-[simple-icons--django]' },
             { name: 'GraphQL', icon: 'icon-[simple-icons--graphql]' },
@@ -46,6 +61,7 @@ export const skills = [
         description: 'Relational and document data stores I have shipped to production.',
         items: [
             { name: 'PostgreSQL', icon: 'icon-[simple-icons--postgresql]' },
+            { name: 'Redis', icon: 'icon-[simple-icons--redis]' },
             { name: 'Flyway', icon: 'icon-[simple-icons--flyway]' },
             { name: 'MongoDB', icon: 'icon-[simple-icons--mongodb]' },
             { name: 'MySQL', icon: 'icon-[simple-icons--mysql]' },
@@ -63,6 +79,7 @@ export const skills = [
             { name: 'Azure', icon: 'icon-[simple-icons--microsoftazure]' },
             { name: 'Oracle Cloud', icon: 'icon-[simple-icons--oracle]' },
             { name: 'Fly.io', icon: 'icon-[simple-icons--flydotio]' },
+            { name: 'nginx', icon: 'icon-[simple-icons--nginx]' },
             { name: 'Linux', icon: 'icon-[simple-icons--linux]' },
             { name: 'Jenkins', icon: 'icon-[simple-icons--jenkins]' },
             { name: 'GitHub Actions', icon: 'icon-[simple-icons--githubactions]' },
@@ -73,6 +90,9 @@ export const skills = [
         description: 'Libraries for numerical computing, analysis, and visualization in Python.',
         items: [
             { name: 'NumPy', icon: 'icon-[simple-icons--numpy]' },
+            { name: 'pandas', icon: 'icon-[simple-icons--pandas]' },
+            { name: 'SciPy', icon: 'icon-[simple-icons--scipy]' },
+            { name: 'scikit-learn', icon: 'icon-[simple-icons--scikitlearn]' },
             { name: 'Matplotlib', icon: 'icon-[simple-icons--python]' },
         ],
     },
@@ -80,6 +100,7 @@ export const skills = [
         title: 'Testing',
         description: 'Unit and integration testing frameworks I work with.',
         items: [
+            { name: 'pytest', icon: 'icon-[simple-icons--pytest]' },
             { name: 'JUnit', icon: 'icon-[simple-icons--junit5]' },
             { name: 'Testcontainers', icon: 'icon-[simple-icons--docker]' },
             { name: 'Jest', icon: 'icon-[simple-icons--jest]' },
@@ -92,7 +113,6 @@ export const skills = [
             { name: 'CI/CD', icon: 'icon-[simple-icons--githubactions]' },
             { name: 'OAuth / JWT (NextAuth.js)', icon: 'icon-[simple-icons--auth0]' },
             { name: 'Git', icon: 'icon-[simple-icons--git]' },
-            { name: 'AI', icon: 'icon-[simple-icons--openai]' },
         ],
     },
 ]

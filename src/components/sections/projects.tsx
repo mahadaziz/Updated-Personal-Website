@@ -58,7 +58,17 @@ export const Projects = ({ featured }: ProjectsSectionProps) => {
                                     <CardContent>
                                         <CardDescription>{project.description}</CardDescription>
                                     </CardContent>
-                                    <CardFooter>
+                                    <CardFooter className="flex flex-wrap gap-x-6 gap-y-2">
+                                        {project.demo && (
+                                            <NextLink
+                                                href={project.demo}
+                                                target="_blank"
+                                                className="flex items-center space-x-2 font-medium text-primary hover:underline"
+                                            >
+                                                <p>Live Demo</p>
+                                                <span className="icon-[tabler--external-link]" />
+                                            </NextLink>
+                                        )}
                                         {project.status.link ? (
                                             <NextLink
                                                 href={project.status.link}

@@ -10,7 +10,8 @@ export const Contact = () => {
             </Typography>
             <div className="flex flex-col space-y-12">
                 <p className="text-center text-xl text-muted-foreground lg:text-left">
-                    Feel free to contact me if you have any questions or just want to say hi!
+                    I&apos;m open to full-stack, front-end and AI engineering roles. If you&apos;re hiring, or just want
+                    to say hi, I&apos;d love to hear from you!
                 </p>
                 <div className="flex flex-col items-center space-y-4">
                     <Image

@@ -3,6 +3,7 @@ import { About } from '@/components/sections/about'
 import { Contact } from '@/components/sections/contact'
 import { Projects } from '@/components/sections/projects'
 import { Typography } from '@/components/typography'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import Image from 'next/image'
 import NextLink from 'next/link'
@@ -12,6 +13,21 @@ const HomePage = () => {
         <Layout>
             <section className="flex flex-col-reverse items-center justify-between space-x-6 py-12 lg:flex-row">
                 <div className="flex flex-col items-center space-y-6 text-center lg:items-start lg:text-left">
+                    <NextLink href="/contact" aria-label="Open to work: get in touch">
+                        <Badge
+                            variant="outline"
+                            className="gap-2 rounded-full px-3 py-1 text-sm font-medium hover:bg-accent"
+                        >
+                            <span className="relative flex size-2">
+                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-500 opacity-75" />
+                                <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+                            </span>
+                            <span className="sm:hidden">Open to new roles</span>
+                            <span className="hidden sm:inline">
+                                Open to full-stack, front-end &amp; AI engineering roles
+                            </span>
+                        </Badge>
+                    </NextLink>
                     <div className="flex items-baseline space-x-1 space-y-6 lg:flex-col lg:space-x-0">
                         <span aria-hidden className="text-2xl md:text-4xl lg:text-5xl">
                             👋
@@ -24,11 +40,11 @@ const HomePage = () => {
                         </Typography>
                     </div>
                     <p className="text-md text-muted-foreground">
-                        I&apos;m a passionate Full Stack Developer who enjoys transforming lines of code into meaningful
-                        solutions. Continuously exploring the realms of technology to craft innovative and impactful
-                        projects.
+                        Full-stack developer (React, TypeScript, Python) who builds real-time software and the AI agent
+                        workflows that help ship it. Most recently a Software Developer at Evertz Microsystems, where I
+                        merged 140+ pull requests across live broadcast video tools.
                     </p>
-                    <div className="flex space-x-4">
+                    <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
                         <a href="/MahadAzizResume.pdf" download>
                             <Button className="text-primary-foreground" aria-label="Download Resume">
                                 Download Resume

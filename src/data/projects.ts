@@ -7,22 +7,76 @@ status: {
     link: 'Link' - The link to the project status. (e.g. GitHub Repository, Website)
     icon: 'icon-class' - The icon for the status. https://icon-sets.iconify.design/tabler/?query=mail&prefixes=tabler
 }
+demo: 'https://example.com' - Optional link to a live demo, shown next to the status link.
 note: 'Note' - A note for the project. (e.g. In development, Coming Soon)
 isFeatured: true - Show the project in the featured section.
 isFullWidth: true - Make the project image full width.
 */
 
-export const projects = [
+export interface Project {
+    title: string
+    description: string
+    image: string
+    status: {
+        text: string
+        link?: string
+        icon?: string
+    }
+    demo?: string
+    note?: string
+    isFeatured?: boolean
+    isFullWidth?: boolean
+}
+
+export const projects: Project[] = [
+    {
+        title: 'Agentic Dev Workflow for Claude Code',
+        description:
+            'Open-source Claude Code skills, subagents and tools that take an issue from ticket to reviewed pull request, with a human approving every decision that matters. The main workflow plans in read-only mode and waits for approval, writes a test that fails for the reason in the issue before fixing it, re-checks the fix in a real browser through the Chrome DevTools MCP server, runs tests, types and lint in parallel, then loops through AI code review (at most 3 rounds) and GitHub Copilot review triage (at most 5 rounds). Model routing keeps cost down: a Sonnet subagent drives the browser and an Opus subagent reviews the diff, both read-only, returning short structured reports with every finding tagged Verified or Likely. Extra skills backport merged fixes to release branches and draft tracker issues from checked facts. Ships a dependency-free Chrome DevTools Protocol driver (click, drag, console capture, network throttling) for Electron apps and webviews that the MCP server cannot reach, plus a script that turns before/after screenshots into a captioned demo video for each PR. A clean, generic rewrite of the workflow I used daily on a production monorepo.',
+        image: '/images/projects/agentic-dev-workflow.png',
+        status: {
+            text: 'View Source',
+            link: 'https://github.com/mahadaziz/agentic-dev-workflow',
+            icon: 'icon-[tabler--arrow-right]',
+        },
+        isFeatured: true,
+        isFullWidth: true,
+    },
+    {
+        title: 'Work-Log Summarizer',
+        description:
+            "Python CLI that turns public GitHub activity into daily work logs and weekly summaries, written by Llama 3.2 3B running locally in Ollama. It treats the model's output as untrusted input: every highlight must cite the ids of the activity it came from, Pydantic validates the JSON against a schema, and a grounding check rejects any PR number, repository, commit hash or figure that does not appear in the cited activity. If the model errors or a check fails, a rule-based fallback writes the log and records why, so every active day still gets one. Activity comes from the GitHub GraphQL API with private repositories refused, replies are cached under a hash of input, model and prompt version, and counts and links are always added by code rather than the model. Tests run offline against injected fakes, with a separate evaluation script for model quality.",
+        image: '/images/projects/work-log-summarizer.png',
+        status: {
+            text: 'View Source',
+            link: 'https://github.com/mahadaziz/work-log-summarizer',
+            icon: 'icon-[tabler--arrow-right]',
+        },
+        isFeatured: true,
+    },
+    {
+        title: 'Distributed Rate Limiter',
+        description:
+            'Rate limiter that holds one shared limit across three FastAPI instances behind round-robin nginx, with no limit state kept in any instance. Each check-and-increment runs as a single atomic Lua script that takes its clock from Redis, so instances never disagree about a window boundary; a race demo shows a read-then-write version letting all 200 of 200 concurrent requests through a limit of 50 while the script holds at 50. Sliding-window-log and token-bucket algorithms sit behind one interface and switch by configuration, trading exactness against constant memory. Keys use cluster hash tags so a client’s state and metrics share a slot, tiered API keys return standard rate-limit headers and Retry-After, and the limiter fails open with a degraded header and error logs when Redis is unreachable. Runs with Docker Compose, with CI on GitHub Actions.',
+        image: '/images/projects/rate-limiter.png',
+        status: {
+            text: 'View Source',
+            link: 'https://github.com/mahadaziz/Rate-Limiter',
+            icon: 'icon-[tabler--arrow-right]',
+        },
+        isFeatured: true,
+    },
     {
         title: 'Collabspace',
         description:
             'Real-time collaborative document editor built with Next.js 15, React 19, Tiptap v3, and Yjs CRDT in TypeScript strict mode, gated by a custom Node.js WebSocket sync server using NextAuth v5 JWTs and per-document ACLs. Persists Yjs state to Postgres on a 10s idle debounce to decouple DB writes from keystroke rate, and ships live cursors and presence via Yjs awareness and Tiptap CollaborationCaret with deterministic userId-to-HSL coloring and multi-tab dedup. Infrastructure provisioned with Terraform (VPC, ECR, EC2/SSM, IAM, Route53) and deployed through a 3-stage GitHub Actions pipeline using OIDC for keyless deploys, shipping 2 containers behind a Caddy TLS/WebSocket proxy.',
-        image: '/images/projects/personal-website.PNG',
+        image: '/images/projects/collabspace.png',
         status: {
             text: 'View Source',
-            link: 'https://github.com/mahadaziz/Collabspace',
+            link: 'https://github.com/mahadaziz/collabspace',
             icon: 'icon-[tabler--arrow-right]',
         },
+        demo: 'https://collabspace.dev',
         isFeatured: true,
         isFullWidth: true,
     },
@@ -41,13 +95,14 @@ export const projects = [
     {
         title: 'Journey AI',
         description:
-            'Full-stack AI writing assistant built with Next.js, Flask, and MongoDB, iterating on UX through user testing. Integrated Falcon-7B via the Hugging Face Inference API for context-aware suggestions, tuning prompts through systematic evaluation. Built dynamic D3.js visualizations to transform user-uploaded datasets into interactive graphs, and implemented NextAuth.js with OAuth providers for secure session management.',
-        image: '/images/projects/JourneyAI.PNG',
+            'Writing assistant for journalists exploring a dataset, built with Next.js, Flask and MongoDB. Upload a CSV and a pandas, SciPy and scikit-learn analysis engine surfaces outliers, trends, distributions and associations for any column, rendered as interactive D3.js bar, line and scatter charts beside a Tiptap editor, so a writer can inspect a finding, open its chart and draft a paragraph in one workspace. A hypothesis panel sends selected findings and draft context to a hosted language model (Groq, or Hugging Face Inference Providers) and records thumbs-up or thumbs-down feedback. Drafts are saved with their dataset in MongoDB, and the editor detects when another tab saved a newer revision, keeping your edits on screen and explaining the conflict. Auth runs through NextAuth, and the app is deployed on Vercel and Render with a public demo dashboard.',
+        image: '/images/projects/journeyai-dashboard.png',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/JourneyAI',
             icon: 'icon-[tabler--arrow-right]',
         },
+        demo: 'https://journey-ai-5con.vercel.app/demo',
         isFeatured: true,
     },
     {
@@ -60,7 +115,7 @@ export const projects = [
             icon: 'icon-[tabler--arrow-right]',
         },
         note: 'In development',
-        isFeatured: true,
+        isFeatured: false,
     },
     {
         title: '2048',
@@ -72,7 +127,7 @@ export const projects = [
             link: 'https://github.com/mahadaziz/2048',
             icon: 'icon-[tabler--arrow-right]',
         },
-        isFeatured: true,
+        isFeatured: false,
     },
 
     {
@@ -85,7 +140,7 @@ export const projects = [
             link: 'https://github.com/mahadaziz/OpenGL-Projects',
             icon: 'icon-[tabler--arrow-right]',
         },
-        isFeatured: true,
+        isFeatured: false,
     },
     {
         title: 'Operating System C Projects',
@@ -97,7 +152,7 @@ export const projects = [
             link: 'https://github.com/mahadaziz/C-Projects',
             icon: 'icon-[tabler--arrow-right]',
         },
-        isFeatured: true,
+        isFeatured: false,
     },
     {
         title: 'Cinema Database',
@@ -109,7 +164,7 @@ export const projects = [
             link: 'https://github.com/mahadaziz/CinemaDatabase',
             icon: 'icon-[tabler--arrow-right]',
         },
-        isFeatured: true,
+        isFeatured: false,
     },
     {
         title: '2D Motion Simulator',
@@ -121,7 +176,7 @@ export const projects = [
             link: 'https://github.com/mahadaziz/2D-Motion-Simulator',
             icon: 'icon-[tabler--arrow-right]',
         },
-        isFeatured: true,
+        isFeatured: false,
     },
     {
         title: 'Insurance Database',

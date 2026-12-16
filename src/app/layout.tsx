@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 const title = 'Mahad Aziz'
 const description =
-    "👋 Hello! I'm Mahad Aziz, a passionate Full Stack Developer with expertise in efficient web solutions. Explore my portfolio and contact me on GitHub."
+    "👋 Hello! I'm Mahad Aziz, a full-stack developer (React, TypeScript, Python) who builds real-time software and AI agent workflows. Explore my projects, and get in touch: I'm open to new roles."
 const url = BASE_URL
 
 export const metadata: Metadata = {
@@ -94,7 +94,7 @@ const RootLayout = ({ children }: RootLayoutProps) => {
                 <meta charSet="utf-8" />
                 <meta
                     name="keywords"
-                    content="Mahad Aziz, Full Stack Developer, Web Developer, Web Solutions, Portfolio, GitHub"
+                    content="Mahad Aziz, Full Stack Developer, Software Developer, AI Engineer, React, TypeScript, Python, Claude Code, AI Agents, Portfolio, GitHub"
                 />
             </head>
             <body className={inter.className}>
