@@ -22,7 +22,7 @@ export const skills = [
         items: [
             { name: 'Claude Code (skills, subagents, MCP)', icon: 'icon-[simple-icons--claude]' },
             { name: 'GitHub Copilot', icon: 'icon-[simple-icons--githubcopilot]' },
-            { name: 'Ollama (Llama 3.2)', icon: 'icon-[simple-icons--ollama]' },
+            { name: 'Ollama (Llama 3.1, 3.2)', icon: 'icon-[simple-icons--ollama]' },
             { name: 'Hugging Face', icon: 'icon-[simple-icons--huggingface]' },
             { name: 'Chrome DevTools Protocol', icon: 'icon-[simple-icons--googlechrome]' },
         ],
@@ -61,6 +61,7 @@ export const skills = [
         description: 'Relational and document data stores I have shipped to production.',
         items: [
             { name: 'PostgreSQL', icon: 'icon-[simple-icons--postgresql]' },
+            { name: 'pgvector', icon: 'icon-[simple-icons--postgresql]' },
             { name: 'Redis', icon: 'icon-[simple-icons--redis]' },
             { name: 'Flyway', icon: 'icon-[simple-icons--flyway]' },
             { name: 'MongoDB', icon: 'icon-[simple-icons--mongodb]' },
