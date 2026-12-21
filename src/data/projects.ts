@@ -43,6 +43,19 @@ export const projects: Project[] = [
         isFullWidth: true,
     },
     {
+        title: 'Code Recall',
+        description:
+            "MCP server that lets Claude Code, or any MCP client, search a Python repo in plain English through two read-only tools, search_code and get_function. Functions are parsed with Python's ast and stored in Postgres with pgvector, then ranked by BM25 over identifiers split into words and by CodeRankEmbed vector search, merged with reciprocal rank fusion. The evaluation is the point: each question is a real commit message, the right answers are the functions that commit changed, and search runs on the parent commit so the change is never visible. Tuned on Flask, then frozen and scored once on Scrapy, combined search reached 51.4% recall@5 against 40.4% for the strongest baseline (BM25), +11.0 points with a paired-bootstrap 95% interval of +9.1 to +12.8; on Flask it only ties BM25, and the write-up says so. A split at the embedding model's upload date shows memorization cannot explain vector search's lead. A Llama 3.1 8B agent allowed up to 8 tool calls found less than one combined search at over 80 seconds a question, and an ask command answers from retrieved code with path:line citations that code verifies. Every number traces to a results file recording the command, commits and model revision.",
+        image: '/images/projects/code-recall.png',
+        status: {
+            text: 'View Source',
+            link: 'https://github.com/mahadaziz/Code-Recall',
+            icon: 'icon-[tabler--arrow-right]',
+        },
+        isFeatured: true,
+        isFullWidth: true,
+    },
+    {
         title: 'Work-Log Summarizer',
         description:
             "Python CLI that turns public GitHub activity into daily work logs and weekly summaries, written by Llama 3.2 3B running locally in Ollama. It treats the model's output as untrusted input: every highlight must cite the ids of the activity it came from, Pydantic validates the JSON against a schema, and a grounding check rejects any PR number, repository, commit hash or figure that does not appear in the cited activity. If the model errors or a check fails, a rule-based fallback writes the log and records why, so every active day still gets one. Activity comes from the GitHub GraphQL API with private repositories refused, replies are cached under a hash of input, model and prompt version, and counts and links are always added by code rather than the model. Tests run offline against injected fakes, with a separate evaluation script for model quality.",
