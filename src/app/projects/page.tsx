@@ -1,6 +1,6 @@
 import { Layout } from '@/components/layout'
 import { Projects } from '@/components/sections/projects'
-import { OPEN_GRAPH_IMAGE } from '@/config'
+import { OPEN_GRAPH_IMAGE, OPEN_GRAPH_IMAGE_SIZE } from '@/config'
 import type { Metadata } from 'next'
 
 const title = 'Projects'
@@ -13,13 +13,7 @@ export const metadata: Metadata = {
     openGraph: {
         title,
         description,
-        images: [
-            {
-                url: OPEN_GRAPH_IMAGE,
-                width: 800,
-                height: 600,
-            },
-        ],
+        images: [{ url: OPEN_GRAPH_IMAGE, ...OPEN_GRAPH_IMAGE_SIZE }],
     },
     twitter: {
         title,
@@ -31,7 +25,7 @@ export const metadata: Metadata = {
 const ProjectsPage = () => {
     return (
         <Layout>
-            <Projects />
+            <Projects level={1} />
         </Layout>
     )
 }

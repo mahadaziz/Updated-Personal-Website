@@ -21,7 +21,7 @@ export const Blog = ({ blogs, tag }: BlogSectionProps) => {
     const articleCount = `${blogs.length} article${blogs.length > 1 && 's'}`
 
     return (
-        <section className="flex flex-col space-y-8 pb-20 pt-4">
+        <section className="flex flex-col space-y-8 pt-4 pb-20">
             <div className="flex items-center justify-between border-b pb-4">
                 <Typography variant="h2">{heading}</Typography>
                 <p className="text-sm">{articleCount}</p>
@@ -34,19 +34,19 @@ export const Blog = ({ blogs, tag }: BlogSectionProps) => {
                     return (
                         <Card key={slug} className="flex flex-col">
                             <CardHeader>
-                                <AspectRatio ratio={16 / 9} className="rounded-t-lg overflow-hidden w-full relative">
-                                    <Suspense fallback={<Skeleton className="w-full h-full" />}>
+                                <AspectRatio ratio={16 / 9} className="relative w-full overflow-hidden rounded-t-lg">
+                                    <Suspense fallback={<Skeleton className="h-full w-full" />}>
                                         <Image
                                             src={image}
                                             alt={title}
-                                            className="object-cover w-full h-full"
+                                            className="h-full w-full object-cover"
                                             width={500}
                                             height={500}
                                             priority
                                         />
                                     </Suspense>
                                 </AspectRatio>
-                                <CardTitle className="line-clamp-2 text-xl font-semibold leading-none tracking-tight">
+                                <CardTitle className="line-clamp-2 text-xl leading-none font-semibold tracking-tight">
                                     {title}
                                 </CardTitle>
                                 <Separator className="my-2" />

@@ -1,11 +1,18 @@
 import { ThemeProvider } from '@/components/theme-provider'
-import { BASE_URL, OPEN_GRAPH_IMAGE } from '@/config'
+import { BASE_URL, OPEN_GRAPH_IMAGE, OPEN_GRAPH_IMAGE_SIZE } from '@/config'
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Archivo } from 'next/font/google'
 import { ReactNode } from 'react'
 import '@/styles/globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+// One variable family for the whole site. The width axis is what lets the name run wide, the
+// tile labels run condensed and the reading text stay normal.
+const archivo = Archivo({
+    subsets: ['latin'],
+    axes: ['wdth'],
+    display: 'swap',
+    variable: '--font-archivo',
+})
 
 const title = 'Mahad Aziz'
 const description =
@@ -25,7 +32,10 @@ export const metadata: Metadata = {
         },
     ],
     icons: {
-        icon: '/favicon.ico',
+        icon: [
+            { url: '/favicon.ico', sizes: '32x32' },
+            { url: '/icon.svg', type: 'image/svg+xml' },
+        ],
         shortcut: '/favicon.ico',
         apple: '/apple-touch-icon.png',
         other: {
@@ -42,13 +52,7 @@ export const metadata: Metadata = {
         description,
         url,
         siteName: title,
-        images: [
-            {
-                url: OPEN_GRAPH_IMAGE, // or an array of images
-                width: 1280,
-                height: 800,
-            },
-        ],
+        images: [{ url: OPEN_GRAPH_IMAGE, ...OPEN_GRAPH_IMAGE_SIZE }],
         locale: 'en_US',
         type: 'website',
     },
@@ -76,7 +80,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-    themeColor: '#2563EB',
+    themeColor: [
+        { media: '(prefers-color-scheme: light)', color: '#e4e4e4' },
+        { media: '(prefers-color-scheme: dark)', color: '#1a1a1a' },
+    ],
     width: 'device-width',
     initialScale: 1,
     maximumScale: 5, // Update the maximumScale to allow zooming up to 5x
@@ -89,7 +96,7 @@ interface RootLayoutProps {
 
 const RootLayout = ({ children }: RootLayoutProps) => {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={archivo.variable}>
             <head>
                 <meta charSet="utf-8" />
                 <meta
@@ -97,8 +104,8 @@ const RootLayout = ({ children }: RootLayoutProps) => {
                     content="Mahad Aziz, Full Stack Developer, Software Developer, AI Engineer, React, TypeScript, Python, Claude Code, AI Agents, Portfolio, GitHub"
                 />
             </head>
-            <body className={inter.className}>
-                <ThemeProvider attribute="class" enableSystem disableTransitionOnChange>
+            <body>
+                <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                     {children}
                 </ThemeProvider>
             </body>

@@ -3,13 +3,11 @@
     "extensions": [".ts", ".tsx"],
     "ignorePatterns": ["**/node_modules/**"],
     "ignoreUnused": [
-        "@iconify-json/simple-icons",
         "@iconify-json/tabler",
-        "@iconify/tailwind",
+        "@iconify/tailwind4",
         "rehype-stringify",
         "remark-parse",
         "remark-rehype",
-        "tailwindcss-animate",
         "unified"
     ],
     "ignoreUnresolved": [

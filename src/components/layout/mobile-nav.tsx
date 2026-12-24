@@ -1,41 +1,74 @@
-import { ModeToggle } from '@/components/mode-toggle'
+'use client'
+
+import { Lamp } from '@/components/lamp'
+import { themeOptions, useStoredTheme } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuRadioGroup,
+    DropdownMenuRadioItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { routes } from '@/data'
+import { REPOSITORY_URL } from '@/data/links'
+import { routes } from '@/data/routes'
 import NextLink from 'next/link'
+import { usePathname } from 'next/navigation'
 
 export const MobileNav = () => {
+    const pathname = usePathname()
+    const { theme, setTheme } = useStoredTheme()
+
     return (
-        <div className="flex items-center md:hidden space-x-1">
-            <ModeToggle />
+        <div className="md:hidden">
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                        <span className="icon-[tabler--align-right] size-5" />
-                        <span className="sr-only">Dropdown Menu</span>
+                    <Button variant="outline" size="icon">
+                        <span aria-hidden className="icon-[tabler--menu-2] size-5" />
+                        <span className="sr-only">Menu</span>
                     </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="min-w-[150px]">
-                    {routes.map((route) => (
-                        <NextLink key={route.path} href={route.path}>
-                            <DropdownMenuItem>{route.label}</DropdownMenuItem>
-                        </NextLink>
-                    ))}
+                <DropdownMenuContent align="end" className="w-56">
+                    {routes.map((route) => {
+                        const current = pathname === route.path
+
+                        return (
+                            <DropdownMenuItem key={route.path} asChild>
+                                <NextLink
+                                    href={route.path}
+                                    aria-current={current ? 'page' : undefined}
+                                    className={current ? 'font-bold' : undefined}
+                                >
+                                    <Lamp tally={current ? 'live' : undefined} />
+                                    {route.label}
+                                </NextLink>
+                            </DropdownMenuItem>
+                        )
+                    })}
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                        <NextLink
-                            href="https://github.com/mahadaziz/Updated-Personal-Website"
-                            target="_blank"
-                            aria-label="GitHub repository"
-                        >
+                    <DropdownMenuLabel>Theme</DropdownMenuLabel>
+                    <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+                        {themeOptions.map((option) => (
+                            <DropdownMenuRadioItem
+                                key={option.value}
+                                value={option.value}
+                                // Keep the menu open so the change can be seen and undone.
+                                onSelect={(event) => event.preventDefault()}
+                            >
+                                {option.content}
+                                {option.label}
+                            </DropdownMenuRadioItem>
+                        ))}
+                    </DropdownMenuRadioGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                        <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer">
+                            <span aria-hidden className="icon-[tabler--brand-github] size-4.5" />
                             View on GitHub
-                        </NextLink>
+                        </a>
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>

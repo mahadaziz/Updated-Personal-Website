@@ -1,16 +1,17 @@
-/* 
+/*
 title: 'Project Title' - The title of the project.
-description: 'Project description.' - The description of the project.
-image: '/images/projects/project-image.webp' - The path to the project image.
+description: 'Project description.' - One paragraph. The site splits it into sentences and shows the first
+    one most prominently, so lead with the sentence that says what the project is.
+image: '/images/projects/project-image.png' - The picture. Put the original at assets/images/projects/ (not in
+    public/); the build makes the resized copies. Any shape works, and it is shown uncropped.
 status: {
     text: 'Status' - The status of the project. (e.g. View Source, Coming Soon, Private Repository)
     link: 'Link' - The link to the project status. (e.g. GitHub Repository, Website)
-    icon: 'icon-class' - The icon for the status. https://icon-sets.iconify.design/tabler/?query=mail&prefixes=tabler
 }
-demo: 'https://example.com' - Optional link to a live demo, shown next to the status link.
+demo: 'https://example.com' - Optional link to a live demo. Lights the project's red tally.
 note: 'Note' - A note for the project. (e.g. In development, Coming Soon)
-isFeatured: true - Show the project in the featured section.
-isFullWidth: true - Make the project image full width.
+isFeatured: true - Show the project on the home page wall and in the featured section.
+isFullWidth: true - Give the project one of the larger tiles on the wall.
 */
 
 export interface Project {
@@ -20,7 +21,6 @@ export interface Project {
     status: {
         text: string
         link?: string
-        icon?: string
     }
     demo?: string
     note?: string
@@ -37,7 +37,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/agentic-dev-workflow',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: true,
         isFullWidth: true,
@@ -50,7 +49,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Code-Recall',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: true,
         isFullWidth: true,
@@ -63,7 +61,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/work-log-summarizer',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: true,
     },
@@ -75,7 +72,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Rate-Limiter',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: true,
     },
@@ -87,7 +83,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/collabspace',
-            icon: 'icon-[tabler--arrow-right]',
         },
         demo: 'https://collabspace.dev',
         isFeatured: true,
@@ -101,7 +96,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Rental-Booking-System',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: true,
     },
@@ -113,7 +107,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/JourneyAI',
-            icon: 'icon-[tabler--arrow-right]',
         },
         demo: 'https://journey-ai-5con.vercel.app/demo',
         isFeatured: true,
@@ -125,7 +118,6 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Updated-Personal-Website',
-            icon: 'icon-[tabler--arrow-right]',
         },
         note: 'In development',
         isFeatured: false,
@@ -133,37 +125,33 @@ export const projects: Project[] = [
     {
         title: '2048',
         description:
-            'Used a Model View Controller design pattern in Java to create a text-based version of the modile game 2048.',
+            'Used a Model-View-Controller design pattern in Java to create a text-based version of the mobile game 2048.',
         image: '/images/projects/2048-game-copy.png',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/2048',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
-
     {
-        title: 'OpenGL Computer Graphic Projects',
+        title: 'OpenGL Computer Graphics Projects',
         description:
-            'Created various computer graphic projects using OpenGL and glad to simulate orbit of planets around the sun in our solar system and the lighting effects of a disco ball.',
+            'Created various computer graphics projects using OpenGL and glad to simulate the orbits of planets around the sun in our solar system and the lighting effects of a disco ball.',
         image: '/images/projects/solar-system.jfif',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/OpenGL-Projects',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
     {
         title: 'Operating System C Projects',
         description:
-            'Created various C program related to working with operatins systems such as making an implementation of various disk scheduling algorithms. It reads disk access requests from a binary file (request.bin) and schedules them using different algorithms to determine the total head movement required to service all requests.',
+            'Created various C programs related to working with operating systems such as making an implementation of various disk scheduling algorithms. It reads disk access requests from a binary file (request.bin) and schedules them using different algorithms to determine the total head movement required to service all requests.',
         image: '/images/projects/operating-system.webp',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/C-Projects',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
@@ -175,31 +163,28 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/CinemaDatabase',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
     {
         title: '2D Motion Simulator',
         description:
-            'Created a simulation of a shape that is moving through 2D space. Displays a graph for distance, velocity, and accelaration. The created simulations are similar to the ones used for video game physics and animations.',
+            'Created a simulation of a shape that is moving through 2D space. Displays a graph for distance, velocity, and acceleration. The created simulations are similar to the ones used for video game physics and animations.',
         image: '/images/projects/projectile-motion-copy.png',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/2D-Motion-Simulator',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
     {
         title: 'Insurance Database',
         description:
-            'Created an insurance database in Java that is used for managing car and home insurances. Involves contracts, plans, and management for multiple people.',
+            'Created an insurance database in Java that is used for managing car and home insurance. Involves contracts, plans, and management for multiple people.',
         image: '/images/projects/insurance-data.png',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Insurance-Database',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
@@ -211,19 +196,17 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Course-Database',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
     {
         title: 'Python Algorithms',
         description:
-            'Created multiple software sorting, searching and tree algorithms such as quicksort, BFS, DFS, Red-Black Trees and then ran numerous tests to measure their runtimes. Added optimizations to the sorting algorithms to improve their performances. Then created modified functions such as printing a path from one node to every other node, or printing the path between two nodes. For the tree algorithms, created other algorithms that check if a graph has cycles or if it is connected.',
+            'Created multiple software sorting, searching and tree algorithms such as quicksort, BFS, DFS, Red-Black Trees and then ran numerous tests to measure their runtimes. Added optimizations to the sorting algorithms to improve their performance. Then created modified functions such as printing a path from one node to every other node, or printing the path between two nodes. For the tree algorithms, created other algorithms that check if a graph has cycles or if it is connected.',
         image: '/images/projects/algorithm.webp',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Python-Algorithms',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
@@ -235,19 +218,17 @@ export const projects: Project[] = [
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Text-Adventure-Game',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },
     {
         title: 'Social Media Clone',
         description:
-            'Created a social media clone with full functional features similar to other social media like Facebook. Created and fully developed both the front end HTML, JavaScript, and CSS, as well as the backend database created using Django.',
+            'Created a social media clone with fully functional features similar to other social media like Facebook. Created and fully developed both the front end in HTML, JavaScript, and CSS and the backend database created using Django.',
         image: '/images/projects/social-media.webp',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/CS1XA3/tree/master/Project03',
-            icon: 'icon-[tabler--arrow-right]',
         },
         isFeatured: false,
     },

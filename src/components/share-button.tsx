@@ -1,7 +1,6 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { RWebShare } from 'react-web-share'
 
 export interface ShareButtonProps {
     title: string
@@ -9,19 +8,24 @@ export interface ShareButtonProps {
     url: string
 }
 
+/**
+ * Opens the device's share sheet where there is one and copies the link otherwise.
+ * Part of the blog, which is hidden until it has a post.
+ */
 export const ShareButton = ({ title, text, url }: ShareButtonProps) => {
+    const share = async () => {
+        if (navigator.share) {
+            // Closing the share sheet rejects the promise; that is not an error worth reporting.
+            await navigator.share({ title, text, url }).catch(() => undefined)
+        } else {
+            await navigator.clipboard.writeText(url)
+        }
+    }
+
     return (
-        <RWebShare
-            data={{
-                text: text,
-                title: title,
-                url: url,
-            }}
-        >
-            <Button variant="secondary" className="gap-1">
-                <p>Share</p>
-                <span className="icon-[tabler--link] size-5" />
-            </Button>
-        </RWebShare>
+        <Button variant="secondary" onClick={share}>
+            Share
+            <span aria-hidden className="icon-[tabler--link] size-5" />
+        </Button>
     )
 }

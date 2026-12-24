@@ -10,7 +10,7 @@ export const contact = [
         link: 'https://github.com/mahadaziz',
     },
     {
-        icon: 'icon-[tabler--brand-mailgun]',
+        icon: 'icon-[tabler--mail]',
         label: 'Email',
         link: 'mailto:azizmahad@gmail.com',
     },

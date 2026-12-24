@@ -1,44 +1,54 @@
-import { Typography } from '@/components/typography'
+import { PartTitle, SectionTitle, type HeadingLevel } from '@/components/heading'
+import { Lamp } from '@/components/lamp'
+import { Picture } from '@/components/picture'
 import { contact } from '@/data'
-import Image from 'next/image'
 
-export const Contact = () => {
+interface ContactProps {
+    /** 1 when this is the whole page, 2 when it is a section of the home page. */
+    level?: 1 | 2
+}
+
+export const Contact = ({ level = 2 }: ContactProps) => {
     return (
-        <section className="flex flex-col space-y-8 pb-20 pt-4">
-            <Typography variant="h2" underline>
-                📫 Let&apos;s Connect
-            </Typography>
-            <div className="flex flex-col space-y-12">
-                <p className="text-center text-xl text-muted-foreground lg:text-left">
-                    I&apos;m open to full-stack, front-end and AI engineering roles. If you&apos;re hiring, or just want
-                    to say hi, I&apos;d love to hear from you!
-                </p>
-                <div className="flex flex-col items-center space-y-4">
-                    <Image
+        <section id="contact" className="page py-10 pb-20 lg:py-14 lg:pb-24">
+            <SectionTitle level={level} className="pb-8">
+                Let&apos;s Connect
+            </SectionTitle>
+            <div className="grid gap-x-12 gap-y-8 border-t border-line pt-8 md:grid-cols-[auto_minmax(0,1fr)] lg:pt-10">
+                <figure className="w-48 overflow-hidden rounded-md bg-screen md:w-60">
+                    <Picture
                         src="/images/profilepic.jpg"
-                        alt="Profile"
-                        width={400}
-                        height={400}
-                        className="size-[300px] rounded-full md:size-[400px] object-cover"
-                        priority
+                        alt="Portrait of Mahad Aziz"
+                        sizes="(min-width: 48rem) 15rem, 12rem"
+                        className="aspect-4/5 w-full object-cover object-[50%_38%]"
                     />
-                    <Typography variant="h1">Contact Information</Typography>
-                    <div className="flex space-x-4">
+                    <figcaption aria-hidden className="label-strip flex rounded-none">
+                        <Lamp tally="ready" />
+                        <span className="truncate">Mahad Aziz</span>
+                    </figcaption>
+                </figure>
+                <div className="flex flex-col items-start gap-6">
+                    <p className="measure text-xl leading-[1.5]">
+                        I&apos;m open to full-stack, front-end and AI engineering roles. If you&apos;re hiring, or just
+                        want to say hi, I&apos;d love to hear from you!
+                    </p>
+                    <PartTitle level={(level + 1) as HeadingLevel}>Contact Information</PartTitle>
+                    <ul className="flex flex-wrap gap-2">
                         {contact.map((item) => (
-                            <a
-                                key={item.link}
-                                href={item.link}
-                                className="group flex items-center space-x-2 text-lg"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={item.label}
-                            >
-                                <span className={`${item.icon} size-6`} />
-                                <p className="transition-colors group-hover:underline">{item.label}</p>
-                            </a>
+                            <li key={item.link}>
+                                <a
+                                    href={item.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex h-12 items-center gap-2.5 rounded-md border border-line-strong px-4 text-[1.0625rem] font-semibold transition-shadow duration-150 hover:shadow-[0_0_0_2px_var(--ready)]"
+                                >
+                                    <span aria-hidden className={`${item.icon} size-6`} />
+                                    {item.label}
+                                </a>
+                            </li>
                         ))}
-                    </div>
-                    <p className="text-lg text-primary">I look forward to hearing from you!</p>
+                    </ul>
+                    <p className="text-[1.0625rem] font-semibold">I look forward to hearing from you!</p>
                 </div>
             </div>
         </section>
