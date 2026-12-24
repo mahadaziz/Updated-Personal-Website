@@ -212,7 +212,7 @@ export const projects: Project[] = [
     {
         title: 'Text Adventure Game',
         description:
-            'Created a text-based adventure game in Java where the user gets to play through three games. The three games are a typing test, maze, and a mini game similar to battleship.',
+            'Created a text-based adventure game in Java where the user gets to play through three games. The three games are a typing test, maze, and a mini game similar to Battleship.',
         image: '/images/projects/text-adventure-game.png',
         status: {
             text: 'View Source',
