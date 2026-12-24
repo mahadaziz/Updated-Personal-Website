@@ -119,7 +119,6 @@ export const projects: Project[] = [
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Updated-Personal-Website',
         },
-        note: 'In development',
         isFeatured: false,
     },
     {
