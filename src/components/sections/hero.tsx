@@ -51,7 +51,11 @@ export const Hero = () => {
     ].slice(0, WALL_PROJECTS)
 
     const tiles: WallTile[] = [
-        { id: 'portrait', title: 'Mahad Aziz', picture: pictureOf(PORTRAIT, { zoomX: 1.15, zoomY: 1.8, focus: 0.42 }) },
+        {
+            id: 'portrait',
+            title: 'Mahad Aziz',
+            picture: { ...pictureOf(PORTRAIT, { zoomX: 1.15, zoomY: 1.8, focus: 0.42 }), photo: true },
+        },
         ...onWall.map((project) => {
             const image = getImage(project.image)
             const tall = image.height > image.width
