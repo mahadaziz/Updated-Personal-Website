@@ -129,7 +129,7 @@ export const About = ({ level = 2 }: AboutProps) => {
                 </div>
             </Part>
 
-            <Part title="Extra-Curriculars" level={part}>
+            <Part title="Extracurriculars" level={part}>
                 <div className="flex flex-col gap-10">
                     {biography.map((item) => (
                         <Entry
