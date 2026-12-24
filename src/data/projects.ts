@@ -135,7 +135,7 @@ export const projects: Project[] = [
     {
         title: 'OpenGL Computer Graphics Projects',
         description:
-            'Created various computer graphics projects using OpenGL and glad to simulate the orbits of planets around the sun in our solar system and the lighting effects of a disco ball.',
+            'Created various computer graphics projects using OpenGL and GLAD to simulate the orbits of planets around the sun in our solar system and the lighting effects of a disco ball.',
         image: '/images/projects/solar-system.jfif',
         status: {
             text: 'View Source',
