@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 
 const title = 'About Me'
 const description =
-    'Learn more about Mahad Aziz, a web developer and designer. Discover my journey, skills, and experience in the world of technology.'
+    'About Mahad Aziz, a full-stack developer (React, TypeScript, Python) who builds real-time software and AI agent workflows. Education, experience and skills.'
 
 export const metadata: Metadata = {
     title,

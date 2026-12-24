@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 
 const title = "Let's Connect"
 const description =
-    'Get in touch with Mahad Aziz, a passionate Full Stack Developer. Reach out to discuss projects, collaborations, or anything else.'
+    'Get in touch with Mahad Aziz, a full-stack developer open to new roles in full-stack, front-end and AI engineering. Reach out on LinkedIn, GitHub or by email.'
 
 export const metadata: Metadata = {
     title,
