@@ -8,7 +8,7 @@ export const experience = [
             'Built full-stack software for live broadcast monitoring and control: React/TypeScript web apps, an Electron desktop app, an Adobe Premiere Pro plugin and async Python device drivers, merging 140 pull requests across 7 repositories with merged work in 18 consecutive months. Led the full-stack integration of NEXX multiviewer hardware (the Python device driver, the backend service logic and a React/TypeScript WYSIWYG layout editor), expanded supported device layouts by 73% (41 to 71), then removed per-layout code changes entirely by loading layouts from the device at runtime. Fixed race conditions that made the hardware revert to outdated layouts by serializing display writes and dropping stale keepalive snapshots, and grew the driver’s test suite from 1 to 83 tests. Built core features of an Adobe Premiere Pro plugin (React, CEP/ExtendScript) that connects editors to media servers, including multi-angle export, clip download and import, mark-based clipping and metadata editing. Shipped 37 features and fixes to an Electron layout designer, backported 14 fixes across 22 release branches, and reviewed ~100 PRs from 9 teammates. Built a Claude Code agent workflow that takes tickets to reviewed PRs, and led an AI-assisted audit that surfaced 16 bugs.',
     },
     {
-        role: 'Student Design Engineer - Software',
+        role: 'Student Design Engineer, Software',
         organization: 'Evertz Microsystems',
         date: 'May 2022 - April 2024',
         location: 'Burlington, Ontario, Canada',
