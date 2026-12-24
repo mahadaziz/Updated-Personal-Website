@@ -46,9 +46,10 @@ export interface WallPicture {
      */
     phone?: { srcSet: string; avifSrcSet?: string; width: number; height: number; zoomY: number }
     /**
-     * Set on photographs. A phone with a screen sharper than 2x then fetches the copy a 2x screen
-     * would, because the extra detail cannot be seen in a photograph and the file is twice the
-     * size. Diagrams are left alone: their small text does show the difference.
+     * Set on photographs. As the main picture on a phone with a screen sharper than 2x, one then
+     * fetches the copy a 2x screen would, because the extra detail cannot be seen in a photograph
+     * and the file is twice the size. A diagram as the main picture is left alone: its small text
+     * does show the difference. (In the strip every picture is held to 2x; see sizesFor.)
      */
     photo?: boolean
 }
@@ -115,12 +116,15 @@ const tileVariables = (desktop: Rect, phone: Rect, slot: number) =>
  * is the screen less the page's padding (1rem a side) and its own (--wall-gap, 6px), and a picture
  * is one more gap narrower than its tile.
  *
- * For a photograph on a phone the width is understated on screens of 3x and 4x, by the amount that
- * makes the browser choose as a 2x screen would (see WallPicture.photo).
+ * With `holdTo2x`, the phone width is understated on screens of 3x and 4x by the amount that makes
+ * the browser choose as a 2x screen would. That is for pictures whose extra detail cannot be seen
+ * there: a photograph (WallPicture.photo), and anything in the strip, where a picture is a
+ * thumbnail too small for its text to be read at any sharpness. Seven thumbnails at 3x weigh
+ * three times what they do at 2x, and they share a slow connection with the main picture.
  */
-const sizesFor = (desktop: Rect, phone: Rect, photo = false) => {
+const sizesFor = (desktop: Rect, phone: Rect, holdTo2x = false) => {
     const phoneWidth = `(100vw - 2rem - 6px) * ${(phone.w / 100).toFixed(4)} - 6px`
-    const at2x = photo
+    const at2x = holdTo2x
         ? `(min-resolution: 3.5dppx) calc((${phoneWidth}) * 0.5), (min-resolution: 2.5dppx) calc((${phoneWidth}) * 0.6667), `
         : ''
 
@@ -414,7 +418,7 @@ export const Wall = ({ tiles, portraitId, greeting, name, portraitAlt }: WallPro
                             // In the strip on a phone a tile is a button that brings it to the main picture.
                             const actsAsButton = !isDesktop && slot !== 0
                             const { picture } = tile
-                            const sizes = sizesFor(desktopRects[slot], phone.rects[slot], picture.photo)
+                            const sizes = sizesFor(desktopRects[slot], phone.rects[slot], picture.photo || slot !== 0)
 
                             const face = (
                                 <>
