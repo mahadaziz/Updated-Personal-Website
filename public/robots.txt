@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mahadaziz.com/sitemap.xml
+Sitemap: https://www.mahadaziz.com/sitemap.xml
