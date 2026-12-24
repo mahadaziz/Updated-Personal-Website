@@ -45,6 +45,12 @@ export interface WallPicture {
      * their own, and `zoomY` is what is left of the cropping still allowed.
      */
     phone?: { srcSet: string; avifSrcSet?: string; width: number; height: number; zoomY: number }
+    /**
+     * Set on photographs. A phone with a screen sharper than 2x then fetches the copy a 2x screen
+     * would, because the extra detail cannot be seen in a photograph and the file is twice the
+     * size. Diagrams are left alone: their small text does show the difference.
+     */
+    photo?: boolean
 }
 
 export interface WallTile {
@@ -108,11 +114,17 @@ const tileVariables = (desktop: Rect, phone: Rect, slot: number) =>
  * over what the 240 and 720 copies cover, and phones fetched the next size up for nothing. The wall
  * is the screen less the page's padding (1rem a side) and its own (--wall-gap, 6px), and a picture
  * is one more gap narrower than its tile.
+ *
+ * For a photograph on a phone the width is understated on screens of 3x and 4x, by the amount that
+ * makes the browser choose as a 2x screen would (see WallPicture.photo).
  */
-const sizesFor = (desktop: Rect, phone: Rect) => {
-    const phoneWidth = `calc((100vw - 2rem - 6px) * ${(phone.w / 100).toFixed(4)} - 6px)`
+const sizesFor = (desktop: Rect, phone: Rect, photo = false) => {
+    const phoneWidth = `(100vw - 2rem - 6px) * ${(phone.w / 100).toFixed(4)} - 6px`
+    const at2x = photo
+        ? `(min-resolution: 3.5dppx) calc((${phoneWidth}) * 0.5), (min-resolution: 2.5dppx) calc((${phoneWidth}) * 0.6667), `
+        : ''
 
-    return `(min-width: 64rem) ${Math.ceil(desktop.w * 0.6)}vw, (min-width: 48rem) ${Math.ceil(desktop.w * 0.96)}vw, ${phoneWidth}`
+    return `(min-width: 64rem) ${Math.ceil(desktop.w * 0.6)}vw, (min-width: 48rem) ${Math.ceil(desktop.w * 0.96)}vw, ${at2x}calc(${phoneWidth})`
 }
 
 const LayoutThumbnail = ({ rects }: { rects: Rect[] }) => (
@@ -402,7 +414,7 @@ export const Wall = ({ tiles, portraitId, greeting, name, portraitAlt }: WallPro
                             // In the strip on a phone a tile is a button that brings it to the main picture.
                             const actsAsButton = !isDesktop && slot !== 0
                             const { picture } = tile
-                            const sizes = sizesFor(desktopRects[slot], phone.rects[slot])
+                            const sizes = sizesFor(desktopRects[slot], phone.rects[slot], picture.photo)
 
                             const face = (
                                 <>
