@@ -63,7 +63,7 @@ npm install  # or `pnpm install` if you prefer pnpm
 -   Create a file named `.env.local` in the project directory with the address the site is served from (the build fails without it):
 
 ```bash
-NEXT_PUBLIC_BASE_URL=https://mahadaziz.com
+NEXT_PUBLIC_BASE_URL=https://www.mahadaziz.com
 ```
 
 -   Start the development server:
