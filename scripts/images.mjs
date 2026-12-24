@@ -29,8 +29,10 @@ const PHOTO_FORMATS = new Set(['jpeg', 'jpg'])
 // fetches a quarter smaller. `ratio` is the width over height that is kept: a little taller than
 // 4:5, so nothing a phone can show is missing. `focus` is which part survives, and has to be the
 // number the wall crops by (0 keeps the top, 0.5 the middle); hero.tsx checks that it is.
+// `extraWidths` adds copies between the usual ones: on the widest phones the main picture is about
+// 400 px across, which at 2x is just past the 720 copy, and without an 800 they fetch the 1080.
 const PHONE_CROPS = {
-    '/images/profilepic.jpg': { ratio: 0.78, focus: 0.42 },
+    '/images/profilepic.jpg': { ratio: 0.78, focus: 0.42, extraWidths: [800] },
 }
 
 const walk = (dir) =>
@@ -128,9 +130,10 @@ for (const file of walk(sourceDir).sort()) {
 
     const widths = [...new Set([...WIDTHS.filter((w) => w < width), Math.min(width, WIDTHS.at(-1))])]
     /** Writes the picture, or a region of it, at every width and returns what the manifest says about them. */
-    const copiesOf = async (name, region) => {
+    const copiesOf = async (name, region, extraWidths = []) => {
         const copies = []
-        for (const w of widths) {
+        const all = [...new Set([...widths, ...extraWidths.filter((w) => w < width)])].sort((a, b) => a - b)
+        for (const w of all) {
             copies.push({
                 w,
                 webp: await webpOf(w, candidates, region),
@@ -157,7 +160,12 @@ for (const file of walk(sourceDir).sort()) {
     if (crop) {
         const kept = Math.min(height, Math.round(width / crop.ratio))
         const region = { left: 0, top: Math.round((height - kept) * crop.focus), width, height: kept }
-        phone = { width, height: kept, focus: crop.focus, variants: await copiesOf(`${stem}-phone`, region) }
+        phone = {
+            width,
+            height: kept,
+            focus: crop.focus,
+            variants: await copiesOf(`${stem}-phone`, region, crop.extraWidths),
+        }
     }
 
     const fullWidth = Math.min(width, FULL_MAX_WIDTH)

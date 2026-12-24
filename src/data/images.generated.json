@@ -55,6 +55,11 @@
                     "avif": "/images/gen/profilepic-phone-720.avif"
                 },
                 {
+                    "w": 800,
+                    "src": "/images/gen/profilepic-phone-800.webp",
+                    "avif": "/images/gen/profilepic-phone-800.avif"
+                },
+                {
                     "w": 1080,
                     "src": "/images/gen/profilepic-phone-1080.webp",
                     "avif": "/images/gen/profilepic-phone-1080.avif"
@@ -67,7 +72,7 @@
             ]
         },
         "background": null,
-        "hash": "7af6c90c2a5c"
+        "hash": "6e64f77872d0"
     },
     "/images/projects/2048-game-copy.png": {
         "width": 1024,
