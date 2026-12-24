@@ -1,5 +1,10 @@
 import { Layout } from '@/components/layout'
 import { Notice } from '@/components/notice'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+    title: 'Page Not Found',
+}
 
 const NotFound = () => {
     return (
