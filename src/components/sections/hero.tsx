@@ -1,24 +1,40 @@
 import { Lamp } from '@/components/lamp'
 import { Button } from '@/components/ui/button'
-import { Wall, type WallTile } from '@/components/wall/wall'
+import { Wall, type WallPicture, type WallTile } from '@/components/wall/wall'
 import { projects } from '@/data'
 import { RESUME_URL } from '@/data/links'
-import { fallbackOf, getImage, srcSetOf } from '@/lib/images'
+import { avifSrcSetOf, fallbackOf, getImage, srcSetOf } from '@/lib/images'
 import { projectAnchor } from '@/lib/slug'
 import NextLink from 'next/link'
 
 const PORTRAIT = '/images/profilepic.jpg'
 const WALL_PROJECTS = 7
 
-const pictureOf = (key: string, fit: { zoomX: number; zoomY: number; focus: number }) => {
+const pictureOf = (key: string, fit: { zoomX: number; zoomY: number; focus: number }): WallPicture => {
     const image = getImage(key)
+    const { phone } = image
+    if (phone && phone.focus !== fit.focus) {
+        throw new Error(
+            `"${key}" is cropped for phones around ${phone.focus} but shown around ${fit.focus}. Make PHONE_CROPS in scripts/images.mjs agree and run "pnpm images".`,
+        )
+    }
+
     return {
         src: fallbackOf(image),
         srcSet: srcSetOf(image),
+        avifSrcSet: avifSrcSetOf(image),
         width: image.width,
         height: image.height,
         background: image.background,
         ...fit,
+        phone: phone && {
+            srcSet: srcSetOf(phone),
+            avifSrcSet: avifSrcSetOf(phone),
+            width: phone.width,
+            height: phone.height,
+            // Part of the cropping the wall allows is already done in the file.
+            zoomY: (fit.zoomY * (image.width / image.height)) / (phone.width / phone.height),
+        },
     }
 }
 

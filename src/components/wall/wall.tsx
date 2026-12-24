@@ -27,6 +27,8 @@ import './wall.css'
 export interface WallPicture {
     src: string
     srcSet: string
+    /** The same copies as AVIF, which is smaller, for browsers that can read it. */
+    avifSrcSet?: string
     width: number
     height: number
     /** Border colour of flat artwork, continued behind the picture when it does not fill its tile. */
@@ -37,6 +39,12 @@ export interface WallPicture {
     zoomY: number
     /** Which part survives a vertical crop: 0 is the top, 0.5 the middle. */
     focus: number
+    /**
+     * Copies with the top and bottom already cut off, for a picture too tall for a phone ever to
+     * show whole. They draw exactly as the full picture would, from a smaller file: the shape is
+     * their own, and `zoomY` is what is left of the cropping still allowed.
+     */
+    phone?: { srcSet: string; avifSrcSet?: string; width: number; height: number; zoomY: number }
 }
 
 export interface WallTile {
@@ -61,6 +69,8 @@ interface WallProps {
 }
 
 const DESKTOP = '(min-width: 48rem)'
+/** Everything narrower: the one-main-picture layout, where a picture may have a copy cropped to suit. */
+const PHONE = '(width < 48rem)'
 const DRAG_THRESHOLD = 6
 
 const subscribeToDesktop = (onChange: () => void) => {
@@ -392,6 +402,7 @@ export const Wall = ({ tiles, portraitId, greeting, name, portraitAlt }: WallPro
                             // In the strip on a phone a tile is a button that brings it to the main picture.
                             const actsAsButton = !isDesktop && slot !== 0
                             const { picture } = tile
+                            const sizes = sizesFor(desktopRects[slot], phone.rects[slot])
 
                             const face = (
                                 <>
@@ -399,26 +410,52 @@ export const Wall = ({ tiles, portraitId, greeting, name, portraitAlt }: WallPro
                                         className="wall-picture"
                                         style={{ '--backdrop': picture.background ?? '#000' } as CSSProperties}
                                     >
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img
-                                            src={picture.src}
-                                            srcSet={picture.srcSet}
-                                            sizes={sizesFor(desktopRects[slot], phone.rects[slot])}
-                                            width={picture.width}
-                                            height={picture.height}
-                                            alt={isPortrait ? portraitAlt : ''}
-                                            draggable={false}
-                                            decoding="async"
-                                            fetchPriority={isPortrait ? 'high' : undefined}
-                                            style={
-                                                {
-                                                    '--ratio': picture.width / picture.height,
-                                                    '--zoom-x': picture.zoomX,
-                                                    '--zoom-y': picture.zoomY,
-                                                    '--focus': picture.focus,
-                                                } as CSSProperties
-                                            }
-                                        />
+                                        <picture>
+                                            {picture.phone?.avifSrcSet && (
+                                                <source
+                                                    media={PHONE}
+                                                    type="image/avif"
+                                                    srcSet={picture.phone.avifSrcSet}
+                                                    sizes={sizes}
+                                                    width={picture.phone.width}
+                                                    height={picture.phone.height}
+                                                />
+                                            )}
+                                            {picture.phone && (
+                                                <source
+                                                    media={PHONE}
+                                                    srcSet={picture.phone.srcSet}
+                                                    sizes={sizes}
+                                                    width={picture.phone.width}
+                                                    height={picture.phone.height}
+                                                />
+                                            )}
+                                            {picture.avifSrcSet && (
+                                                <source type="image/avif" srcSet={picture.avifSrcSet} sizes={sizes} />
+                                            )}
+                                            <img
+                                                src={picture.src}
+                                                srcSet={picture.srcSet}
+                                                sizes={sizes}
+                                                width={picture.width}
+                                                height={picture.height}
+                                                alt={isPortrait ? portraitAlt : ''}
+                                                draggable={false}
+                                                decoding="async"
+                                                fetchPriority={isPortrait ? 'high' : undefined}
+                                                style={
+                                                    {
+                                                        '--ratio': picture.width / picture.height,
+                                                        '--zoom-x': picture.zoomX,
+                                                        '--zoom-y': picture.zoomY,
+                                                        '--focus': picture.focus,
+                                                        '--phone-ratio':
+                                                            picture.phone && picture.phone.width / picture.phone.height,
+                                                        '--phone-zoom-y': picture.phone?.zoomY,
+                                                    } as CSSProperties
+                                                }
+                                            />
+                                        </picture>
                                     </span>
                                     {isPortrait ? (
                                         <h1 className="wall-caption">

@@ -166,6 +166,11 @@
         color: var(--room);
     }
 
+    /* Only there to offer the browser a choice of file formats; the <img> inside is what is laid out. */
+    picture {
+        display: contents;
+    }
+
     /* Keyboard focus is always the ready colour, as a ring that sits clear of the element. */
     :focus-visible {
         outline: 2px solid var(--ready);

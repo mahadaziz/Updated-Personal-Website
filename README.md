@@ -90,7 +90,7 @@ To look at the built site locally, run `pnpm serve` and open the address it prin
 
 Static export cannot resize images on request, so the site ships copies made ahead of time.
 
--   Put an original picture in `assets/images` (project pictures in `assets/images/projects`) and refer to it from `src/data` as `/images/...`. `pnpm dev` and `pnpm build` run `scripts/images.mjs` first, which writes WebP copies at several widths to `public/images/gen` and records them in `src/data/images.generated.json`. Both are committed, so a deploy does not have to make them again. Folders in `assets/images` whose names start with `_` are skipped.
+-   Put an original picture in `assets/images` (project pictures in `assets/images/projects`) and refer to it from `src/data` as `/images/...`. `pnpm dev` and `pnpm build` run `scripts/images.mjs` first, which writes AVIF and WebP copies at several widths to `public/images/gen` and records them in `src/data/images.generated.json`. Both are committed, so a deploy does not have to make them again. Folders in `assets/images` whose names start with `_` are skipped.
 -   The tab and home-screen icons are drawn from `assets/icon.svg`. Run `pnpm icons` after changing it.
 -   `public/images/open-graph.jpg` (shown when a page is shared) and the Personal Website project picture are screenshots of the home page, and need retaking by hand when its design changes.
 
