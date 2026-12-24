@@ -1,14 +1,17 @@
+import { CurrentYear } from '@/components/current-year'
 import { contact } from '@/data'
 import { REPOSITORY_URL } from '@/data/links'
 
 export const Footer = () => {
-    const date = new Date().getFullYear()
+    const builtYear = new Date().getFullYear()
 
     return (
         <footer className="w-full border-t border-line">
             <div className="page flex flex-col items-start justify-between gap-4 py-6 text-[0.9375rem] text-ink-2 md:flex-row md:items-center">
                 <div className="flex flex-col gap-1">
-                    <p>&copy; {date} Mahad Aziz, All Rights Reserved</p>
+                    <p>
+                        &copy; <CurrentYear built={builtYear} /> Mahad Aziz, All Rights Reserved
+                    </p>
                     <p>
                         This website is open source.{' '}
                         <a
