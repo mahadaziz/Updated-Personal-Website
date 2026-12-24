@@ -16,7 +16,7 @@ const archivo = Archivo({
 
 const title = 'Mahad Aziz'
 const description =
-    "👋 Hello! I'm Mahad Aziz, a full-stack developer (React, TypeScript, Python) who builds real-time software and AI agent workflows. Explore my projects, and get in touch: I'm open to new roles."
+    "Hello! I'm Mahad Aziz, a full-stack developer (React, TypeScript, Python) who builds real-time software and AI agent workflows. Explore my projects, and get in touch: I'm open to new roles."
 const url = BASE_URL
 
 export const metadata: Metadata = {
