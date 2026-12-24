@@ -1,6 +1,6 @@
 import { Layout } from '@/components/layout'
 import { Contact } from '@/components/sections/contact'
-import { OPEN_GRAPH_IMAGE } from '@/config'
+import { OPEN_GRAPH_IMAGE, OPEN_GRAPH_IMAGE_SIZE } from '@/config'
 import type { Metadata } from 'next'
 
 const title = "Let's Connect"
@@ -13,13 +13,7 @@ export const metadata: Metadata = {
     openGraph: {
         title,
         description,
-        images: [
-            {
-                url: OPEN_GRAPH_IMAGE,
-                width: 800,
-                height: 600,
-            },
-        ],
+        images: [{ url: OPEN_GRAPH_IMAGE, ...OPEN_GRAPH_IMAGE_SIZE }],
     },
     twitter: {
         title,
@@ -31,7 +25,7 @@ export const metadata: Metadata = {
 const ContactPage = () => {
     return (
         <Layout>
-            <Contact />
+            <Contact level={1} />
         </Layout>
     )
 }

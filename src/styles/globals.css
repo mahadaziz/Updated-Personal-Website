@@ -1,489 +1,360 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@iconify/tailwind4';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The room.
+ *
+ * Control rooms are painted neutral grey so the pictures on the wall read true, and this site
+ * does the same: every surface is an untinted grey and the only colour comes from the pictures
+ * and from tally. Light is the room with the lights on, dark is the room with them down. The
+ * screen itself (the multiviewer wall and every label strip) stays dark in both.
+ *
+ * Tally has exactly two colours and they always mean the same thing:
+ *   live  (red)   the page you are on, and projects with a live demo
+ *   ready (green) open to work, hover, keyboard focus
+ */
+:root {
+    color-scheme: light;
+
+    --room: #e4e4e4;
+    --surface: #efefef;
+    --raised: #f7f7f7;
+    --ink: #151515;
+    --ink-2: #474747;
+    --ink-3: #5c5c5c;
+    --line: #c8c8c8;
+    --line-strong: #767676;
+
+    /* Tally as a line or ring on a room surface, dark enough to pass 3:1 on the light greys. */
+    --live: #b3102a;
+    --ready: #0b7a33;
+
+    /* The screen and its lamps do not change with the room lights. */
+    --screen: #060606;
+    --screen-label: #161616;
+    --screen-raised: #232323;
+    --screen-ink: #f0f0f0;
+    --screen-ink-2: #a6a6a6;
+    --screen-line: #333333;
+    --lamp-live: #ff453a;
+    --lamp-ready: #32d65c;
+    --lamp-off: #6b6b6b;
+    --lamp-housing: #151515;
+
+    --header-height: 3.5rem;
+    --glide: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.dark {
+    color-scheme: dark;
+
+    --room: #1a1a1a;
+    --surface: #232323;
+    --raised: #2c2c2c;
+    --ink: #ececec;
+    --ink-2: #b4b4b4;
+    --ink-3: #9a9a9a;
+    --line: #3b3b3b;
+    --line-strong: #8a8a8a;
+
+    --live: #ff5247;
+    --ready: #32d65c;
+    --lamp-housing: #000000;
+}
+
+@theme inline {
+    --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --color-room: var(--room);
+    --color-surface: var(--surface);
+    --color-raised: var(--raised);
+    --color-ink: var(--ink);
+    --color-ink-2: var(--ink-2);
+    --color-ink-3: var(--ink-3);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-live: var(--live);
+    --color-ready: var(--ready);
+    --color-screen: var(--screen);
+    --color-screen-label: var(--screen-label);
+    --color-screen-raised: var(--screen-raised);
+    --color-screen-ink: var(--screen-ink);
+    --color-screen-ink-2: var(--screen-ink-2);
+    --color-screen-line: var(--screen-line);
+    --color-lamp-live: var(--lamp-live);
+    --color-lamp-ready: var(--lamp-ready);
+
+    /* shadcn/ui token names, pointed at the same greys. */
+    --color-background: var(--room);
+    --color-foreground: var(--ink);
+    --color-card: var(--surface);
+    --color-card-foreground: var(--ink);
+    --color-popover: var(--raised);
+    --color-popover-foreground: var(--ink);
+    --color-primary: var(--ink);
+    --color-primary-foreground: var(--room);
+    --color-secondary: var(--surface);
+    --color-secondary-foreground: var(--ink);
+    --color-muted: var(--surface);
+    --color-muted-foreground: var(--ink-2);
+    --color-accent: var(--surface);
+    --color-accent-foreground: var(--ink);
+    --color-destructive: var(--live);
+    --color-border: var(--line);
+    --color-input: var(--line-strong);
+    --color-ring: var(--ready);
+
+    --radius-sm: 2px;
+    --radius-md: 3px;
+    --radius-lg: 4px;
+    --radius-xl: 6px;
+
+    --ease-glide: var(--glide);
+
+    --animate-menu-in: menu-in 140ms var(--glide);
+    --animate-lamp: lamp 2.4s ease-in-out infinite;
+
+    @keyframes menu-in {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+    }
+
+    @keyframes lamp {
+        0%,
+        100% {
+            opacity: 0;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.45;
+            transform: scale(2);
+        }
+    }
+}
 
 @layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 240 10% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 240 10% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 240 10% 3.9%;
-        --primary: 221.2 83.2% 53.3%;
-        --primary-foreground: 210 40% 98%;
-        --secondary: 240 4.8% 95.9%;
-        --secondary-foreground: 240 5.9% 10%;
-        --muted: 240 4.8% 95.9%;
-        --muted-foreground: 240 3.8% 46.1%;
-        --accent: 240 4.8% 95.9%;
-        --accent-foreground: 240 5.9% 10%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 240 5.9% 90%;
-        --input: 240 5.9% 90%;
-        --ring: 240 5.9% 10%;
-        --radius: 0.5rem;
-
-        --prism-bg-title: #dadadd;
-        --prism-fg-default: #18181b;
-        --prism-bg-code-block: #f4f4f5;
-        --prism-bg-inline-code-block: rgb(175 184 193 / 20%);
-        --prism-gray: #6e7781;
-        --prism-red: #cf222e;
-        --prism-green: #116329;
-        --prism-blue: #0550ae;
-        --prism-indigo: #0a3069;
-        --prism-purple: #8250df;
-        --prism-brown: #953800;
+    *,
+    ::before,
+    ::after {
+        border-color: var(--line);
     }
 
-    .dark {
-        --background: 240 10% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 240 10% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 240 10% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        /* --primary: 221.2 83.2% 53.3%; Original */
-        --primary: 217 89% 68%; /* Adjusted to be more readable, Contrast Ratio = 7.15 : 1 (lighter) */
-        /* --primary-foreground: 210 40% 98%; Original */
-        --primary-foreground: 222 42% 6%; /* Adjusted to be more readable, Contrast Ratio = 7.15 : 1 (lighter) */
-        --secondary: 240 3.7% 15.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 240 3.7% 15.9%;
-        --muted-foreground: 240 5% 64.9%;
-        --accent: 240 3.7% 15.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 240 3.7% 15.9%;
-        --input: 240 3.7% 15.9%;
-        --ring: 240 4.9% 83.9%;
-
-        --prism-bg-title: #242429;
-        --prism-fg-default: #f4f4f5;
-        --prism-bg-code-block: #18181b;
-        --prism-bg-inline-code-block: rgb(175 184 193 / 20%);
-        --prism-gray: #768390;
-        --prism-red: #f47067;
-        --prism-green: #8ddb8c;
-        --prism-blue: #96d0ff;
-        --prism-indigo: #6cb6ff;
-        --prism-purple: #dcbdfb;
-        --prism-brown: #f69d50;
-    }
-
-    [data-kb-theme='dark'] {
-        @apply dark;
-    }
-
-    * {
-        @apply border-border;
-
+    html {
         scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--header-height) + 1.5rem);
+        text-size-adjust: 100%;
+        scrollbar-color: var(--line-strong) transparent;
+    }
+
+    body {
+        background: var(--room);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
 
-    body {
-        @apply bg-background text-foreground;
+    ::selection {
+        background: var(--ink);
+        color: var(--room);
     }
 
-    /* prose */
-    .prose {
-        @apply dark:prose-invert;
+    /* Keyboard focus is always the ready colour, as a ring that sits clear of the element. */
+    :focus-visible {
+        outline: 2px solid var(--ready);
+        outline-offset: 2px;
     }
-    .prose > p > img {
-        @apply w-full;
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-delay: 0s !important;
+            transition-duration: 0.01ms !important;
+        }
     }
-    ::-webkit-scrollbar {
-        width: 10px;
+}
+
+/*
+ * Type. One variable family, three widths: wide for the name and headings, condensed for labels,
+ * normal for reading.
+ */
+@utility type-wide {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.012em;
+    line-height: 1.04;
+}
+
+@utility type-label {
+    font-stretch: 72%;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    line-height: 1.2;
+}
+
+@utility type-meta {
+    font-stretch: 86%;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.005em;
+}
+
+@utility measure {
+    max-width: 68ch;
+}
+
+@layer components {
+    .page {
+        width: 100%;
+        max-width: 86rem;
+        margin-inline: auto;
+        padding-inline: 1rem;
+
+        @media (width >= 40rem) {
+            padding-inline: 1.5rem;
+        }
+
+        @media (width >= 64rem) {
+            padding-inline: 2rem;
+        }
     }
-    ::-webkit-scrollbar-track {
-        @apply bg-background;
-    }
-    ::-webkit-scrollbar-thumb {
-        @apply bg-primary;
+
+    /*
+     * A tally lamp. Unlit it is a hollow ring; lit it is filled, in a dark housing so it reads as
+     * a light in either theme. State is carried by fill as well as colour.
+     */
+    .lamp {
+        position: relative;
+        display: inline-block;
+        flex: none;
+        width: 0.5rem;
+        height: 0.5rem;
         border-radius: 9999px;
+        box-shadow: inset 0 0 0 1.5px var(--lamp-off);
     }
-    .link {
-        @apply text-primary underline;
+
+    .lamp[data-tally='live'] {
+        background: var(--lamp-live);
+        box-shadow: 0 0 0 2px var(--lamp-housing);
+    }
+
+    .lamp[data-tally='ready'] {
+        background: var(--lamp-ready);
+        box-shadow: 0 0 0 2px var(--lamp-housing);
+    }
+
+    .lamp[data-pulse]::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        animation: var(--animate-lamp);
+    }
+
+    /* A label strip, as under a picture on the wall. Always the screen colours. */
+    .label-strip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 1.625rem;
+        padding: 0.25rem 0.625rem;
+        border-radius: var(--radius-sm);
+        background: var(--screen-label);
+        color: var(--screen-ink);
+        font-size: 0.875rem;
+        font-stretch: 72%;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        line-height: 1.2;
+    }
+
+    /* Links inside running text. */
+    .text-link {
+        text-decoration-line: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+        text-decoration-color: var(--line-strong);
+        transition: text-decoration-color 120ms;
+    }
+
+    .text-link:hover {
+        text-decoration-color: var(--ready);
+        text-decoration-thickness: 2px;
     }
 }
 
-.rehype-code-title {
-    width: 100%;
-    background-color: var(--prism-bg-title);
-    color: var(--prism-fg-default);
-    font-size: 0.875rem;
-    font-weight: bold;
-    border-top-left-radius: 0.3em;
-    border-top-right-radius: 0.3em;
-    padding: 0.5rem 1rem;
-    border-top: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-}
+/*
+ * The home page hero.
+ *
+ * Small screens stack it: wall, then introduction. From 64rem the wall sits on the left with the
+ * introduction beside it, and the wall is sized from the viewport's height so that it, the
+ * introduction and all three buttons are in view together without scrolling.
+ */
+@layer components {
+    .hero {
+        display: grid;
+        grid-template-areas: 'wall' 'controls' 'intro';
+        gap: 1rem 2rem;
+    }
 
-.rehype-code-title + pre {
-    margin-top: 0 !important;
-    border-top-left-radius: 0 !important;
-    border-top-right-radius: 0 !important;
-}
+    .hero-intro {
+        grid-area: intro;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-width: 0;
+        padding-top: 0.25rem;
+    }
 
-code[class*='language-'],
-pre[class*='language-'] {
-    background-color: var(--prism-bg-code-block);
-    color: var(--prism-fg-default);
-    direction: ltr;
-    text-align: left;
-    white-space: pre;
-    word-spacing: normal;
-    word-break: normal;
-    line-height: 1.5;
-    tab-size: 2;
-    hyphens: none;
-}
+    .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 26rem;
+    }
 
-/* Code blocks */
-pre[class*='language-'] {
-    font-size: 0.875rem;
-    font-family: 'Fira Code', 'Fira Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
-    padding: 1em;
-    margin: 0.5em 0;
-    overflow: auto;
-    border-radius: 0.3em;
-}
+    @media (width >= 48rem) and (width < 64rem) {
+        .hero-intro {
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+        }
 
-/* Inline code */
-.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-    font-size: 1rem;
-    background-color: var(--prism-bg-inline-code-block);
-    padding: 0.2em 0.3em;
-    border-radius: 0.3em;
-    white-space: normal;
-}
+        .hero-actions {
+            flex: none;
+            width: 20rem;
+        }
+    }
 
-.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *))::before,
-.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *))::after {
-    content: none;
-}
+    @media (width >= 64rem) {
+        .hero {
+            --hero-wall: clamp(30rem, calc((100svh - var(--header-height) - 7.5rem) * 1.45), min(60rem, 100% - 24rem));
 
-.code-highlight {
-    float: left;
-    min-width: 100%;
-}
+            grid-template-areas: 'wall intro' 'controls .';
+            grid-template-columns: var(--hero-wall) minmax(0, 1fr);
+            gap: 0.75rem 2.5rem;
+        }
 
-.code-line {
-    display: block;
-    padding-left: 16px;
-    padding-right: 16px;
-    margin-left: -16px;
-    margin-right: -16px;
-    /* Set placeholder for highlight accent border color to transparent */
-    border-left: 4px solid transparent;
-}
-
-.code-line.inserted {
-    /* Set inserted line (+) color */
-    background-color: var(--prism-green);
-}
-
-.code-line.deleted {
-    /* Set deleted line (-) color */
-    background-color: var(--prism-red);
-}
-
-.highlight-line {
-    margin-left: -16px;
-    margin-right: -16px;
-    /* Set highlight bg color */
-    background-color: var(--prism-bg-inline-code-block);
-    /* Set highlight accent border color */
-    border-left: 4px solid var(--prism-blue);
-}
-
-.line-number::before {
-    display: inline-block;
-    width: 1rem;
-    text-align: right;
-    margin-right: 16px;
-    margin-left: -8px;
-    /* Line number color */
-    color: rgb(156, 163, 175);
-    content: attr(line);
-}
-
-.token.comment,
-.token.prolog,
-.token.cdata {
-    color: var(--prism-gray);
-}
-
-.token.doctype,
-.token.punctuation,
-.token.entity {
-    color: var(--prism-fg-default);
-}
-
-.token.attr-name,
-.token.class-name,
-.token.boolean,
-.token.constant,
-.token.number,
-.token.atrule {
-    color: var(--prism-blue);
-}
-
-.token.keyword {
-    color: var(--prism-indigo);
-}
-
-.token.property,
-.token.tag,
-.token.symbol,
-.token.deleted,
-.token.important {
-    color: var(--prism-green);
-}
-
-.token.selector,
-.token.string,
-.token.char,
-.token.builtin,
-.token.inserted,
-.token.regex,
-.token.attr-value,
-.token.attr-value > .token.punctuation {
-    color: var(--prism-blue);
-}
-
-.token.variable,
-.token.operator,
-.token.function {
-    color: var(--prism-indigo);
-}
-
-.token.url {
-    color: var(--prism-green);
-}
-
-/* HTML overrides */
-.token.attr-value > .token.punctuation.attr-equals,
-.token.special-attr > .token.attr-value > .token.value.css {
-    color: var(--prism-fg-default);
-}
-
-/* CSS overrides */
-.language-css .token.selector {
-    color: var(--prism-green);
-}
-
-.language-css .token.property {
-    color: var(--prism-blue);
-}
-
-.language-css .token.important,
-.language-css .token.atrule .token.rule {
-    color: var(--prism-red);
-}
-
-/* JS overrides */
-.language-js .token.keyword,
-.language-javascript .token.keyword {
-    color: var(--prism-red);
-}
-
-.language-js .token.operator,
-.language-js .token.constant,
-.language-js .token.boolean,
-.language-js .token.number,
-.language-js .token.atrule,
-.language-javascript .token.operator,
-.language-javascript .token.constant,
-.language-javascript .token.boolean,
-.language-javascript .token.number,
-.language-javascript .token.atrule {
-    color: var(--prism-blue);
-}
-
-.language-js .token.function,
-.language-javascript .token.function {
-    color: var(--prism-purple);
-}
-
-.language-js .token.attr-name,
-.language-js .token.class-name,
-.language-js .token.function-variable,
-.language-javascript .token.attr-name,
-.language-javascript .token.class-name,
-.language-javascript .token.function-variable {
-    color: var(--prism-brown);
-}
-
-/* JSX overrides */
-.language-jsx .token.keyword {
-    color: var(--prism-red);
-}
-
-.language-jsx .token.function {
-    color: var(--prism-purple);
-}
-
-.language-jsx .token.function-variable {
-    color: var(--prism-brown);
-}
-
-.language-jsx .token.punctuation {
-    color: var(--prism-blue);
-}
-
-.language-jsx .token.attr-name,
-.language-jsx .token.class-name {
-    color: var(--prism-green);
-}
-
-.language-jsx .token.string {
-    color: var(--prism-indigo);
-}
-
-/* JSON overrides */
-.language-json .token.operator {
-    color: var(--prism-fg-default);
-}
-
-.language-json .token.null.keyword {
-    color: var(--prism-blue);
-}
-
-/* Java overrides */
-.language-java .token.keyword {
-    color: var(--prism-red);
-}
-
-.language-java .token.operator,
-.language-java .token.constant,
-.language-java .token.boolean,
-.language-java .token.number,
-.language-java .token.atrule {
-    color: var(--prism-blue);
-}
-
-.language-java .token.function {
-    color: var(--prism-purple);
-}
-
-.language-java .token.attr-name,
-.language-java .token.function-variable {
-    color: var(--prism-green);
-}
-
-/* Kotlin overrides */
-.language-kotlin .token.keyword {
-    color: var(--prism-red);
-}
-
-.language-kotlin .token.operator,
-.language-kotlin .token.constant,
-.language-kotlin .token.boolean,
-.language-kotlin .token.number,
-.language-kotlin .token.atrule {
-    color: var(--prism-blue);
-}
-
-.language-kotlin .token.function {
-    color: var(--prism-purple);
-}
-
-.language-kotlin .token.attr-name,
-.language-kotlin .token.function-variable {
-    color: var(--prism-green);
-}
-
-/* Go overrides */
-.language-go .token.keyword {
-    color: var(--prism-red);
-}
-
-.language-go .token.operator,
-.language-go .token.constant,
-.language-go .token.boolean,
-.language-go .token.number,
-.language-go .token.atrule {
-    color: var(--prism-blue);
-}
-
-.language-go .token.function {
-    color: var(--prism-purple);
-}
-
-.language-go .token.attr-name,
-.language-go .token.function-variable {
-    color: var(--prism-green);
-}
-
-/* YAML overrides */
-.language-yml .token.atrule,
-.language-yaml .token.atrule {
-    color: var(--prism-green);
-}
-
-/* Dockerfile overrides */
-.language-dockerfile .token.keyword {
-    color: var(--prism-red);
-}
-
-.language-dockerfile .token.function {
-    color: var(--prism-purple);
-}
-
-.language-dockerfile .token.punctuation {
-    color: var(--prism-blue);
-}
-
-.language-dockerfile .token.attr-name,
-.language-dockerfile .token.class-name {
-    color: var(--prism-green);
-}
-
-.language-dockerfile .token.string {
-    color: var(--prism-indigo);
-}
-
-/* HCL overrides */
-.language-hcl .token.keyword {
-    color: var(--prism-red);
-}
-
-.language-hcl .token.keyword:not(:has(span)) {
-    color: var(--prism-purple);
-}
-
-.language-hcl .token.string {
-    color: var(--prism-indigo);
-}
-
-.language-hcl .token.property,
-.language-hcl .token.punctuation {
-    color: var(--prism-fg-default);
-}
-
-/* General */
-.token.bold {
-    font-weight: bold;
-}
-
-.token.comment,
-.token.italic {
-    font-style: italic;
-}
-
-.token.entity {
-    cursor: help;
-}
-
-.token.namespace {
-    opacity: 0.8;
+        .hero-intro {
+            justify-content: space-between;
+            padding-top: 0;
+        }
+    }
 }

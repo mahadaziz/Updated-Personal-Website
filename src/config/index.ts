@@ -5,4 +5,7 @@ const env = guardEnv(process.env, {
 })
 
 export const BASE_URL = env.NEXT_PUBLIC_BASE_URL as string
-export const OPEN_GRAPH_IMAGE = `${BASE_URL}/images/open-graph.webp`
+
+/** The picture shown when a page is shared. A JPEG, because some sites still ignore WebP here. */
+export const OPEN_GRAPH_IMAGE = `${BASE_URL}/images/open-graph.jpg`
+export const OPEN_GRAPH_IMAGE_SIZE = { width: 1200, height: 630 }

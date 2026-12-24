@@ -25,8 +25,8 @@ The website is hosted on [https://mahadaziz.com/](https://mahadaziz.com/), and y
 
 ## Prerequisites
 
--   [Node.js](https://nodejs.org/) (LTS version recommended)
--   [npm](https://www.npmjs.com/) or [pnpm](https://pnpm.io/) (Or other package manager of your choice)
+-   [Node.js](https://nodejs.org/) 20.9 or newer (LTS version recommended)
+-   [pnpm](https://pnpm.io/) (the commit hooks use it) or [npm](https://www.npmjs.com/)
 -   [Git](https://git-scm.com/) (Optional, but recommended)
 
 ## Technologies Used
@@ -60,6 +60,12 @@ cd Updated-Personal-Website # or open the directory in your file explorer
 npm install  # or `pnpm install` if you prefer pnpm
 ```
 
+-   Create a file named `.env.local` in the project directory with the address the site is served from (the build fails without it):
+
+```bash
+NEXT_PUBLIC_BASE_URL=https://mahadaziz.com
+```
+
 -   Start the development server:
 
 ```bash
@@ -78,11 +84,31 @@ npm run build  # or `pnpm run build` if you prefer pnpm
 
 The optimized production-ready static assets will be generated in the `out` directory (the project uses Next.js static export). You can then host these files on any static web server to make the website accessible online.
 
+To look at the built site locally, run `pnpm serve` and open the address it prints.
+
+### Images and icons
+
+Static export cannot resize images on request, so the site ships copies made ahead of time.
+
+-   Put an original picture in `assets/images` (project pictures in `assets/images/projects`) and refer to it from `src/data` as `/images/...`. `pnpm dev` and `pnpm build` run `scripts/images.mjs` first, which writes WebP copies at several widths to `public/images/gen` and records them in `src/data/images.generated.json`. Both are committed, so a deploy does not have to make them again. Folders in `assets/images` whose names start with `_` are skipped.
+-   The tab and home-screen icons are drawn from `assets/icon.svg`. Run `pnpm icons` after changing it.
+-   `public/images/open-graph.jpg` (shown when a page is shared) and the Personal Website project picture are screenshots of the home page, and need retaking by hand when its design changes.
+
+### The wall
+
+The top of the home page is a wall of tiles that works like a broadcast multiviewer. Its tiles are the portrait and the featured projects from `src/data/projects.ts`: projects marked `isFullWidth` take the three larger tiles, and a project with a `demo` link gets the red tally light. The layouts are plain numbers in `src/components/wall/layouts.ts`.
+
+### Blog
+
+The blog is hidden until it has a post. `src/data/routes.ts` explains how to bring it back, and `src/styles/blog.css` holds the styles for posts.
+
 ## Project Structure
 
 The project structure is as follows:
 
+-   `assets`: Original pictures and the icon drawing. Not deployed.
 -   `public`: Stores static assets like images, and icons.
+-   `scripts`: Makes the resized images and the icons.
 -   `src`: Contains the source files for the website.
     -   `app`: Contains the Next.js pages for the website.
     -   `components`: Contains the React components used in the website.
@@ -90,8 +116,9 @@ The project structure is as follows:
     -   `lib`: Contains the utility functions and helper modules for the website.
     -   `styles`: Contains the Tailwind CSS styles for the website.
 -   `components.json`: shadcn/ui components configuration.
--   `postcss.config.js`: PostCSS configuration.
--   `tailwind.config.ts`: Tailwind CSS configuration.
+-   `eslint.config.mjs`: ESLint configuration.
+-   `postcss.config.mjs`: PostCSS configuration.
+-   `src/styles/globals.css`: Tailwind CSS configuration (Tailwind 4 is configured in CSS) and the design tokens.
 -   `tsconfig.json`: TypeScript configuration.
 
 ## License

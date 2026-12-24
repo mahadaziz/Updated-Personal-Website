@@ -1,0 +1,420 @@
+/*
+ * Styles for blog posts: long-form text and syntax-highlighted code. These came from the
+ * stylesheet the site had before its redesign and are kept for when the blog has posts.
+ *
+ * Nothing imports this file yet, so none of it is shipped. To use it, add
+ *     @plugin '@tailwindcss/typography';
+ *     @import './blog.css';
+ * to globals.css, and give the element that wraps a post the class "prose".
+ */
+
+:root {
+    --prism-bg-title: #dadadd;
+    --prism-fg-default: #18181b;
+    --prism-bg-code-block: #f4f4f5;
+    --prism-bg-inline-code-block: rgb(175 184 193 / 20%);
+    --prism-gray: #6e7781;
+    --prism-red: #cf222e;
+    --prism-green: #116329;
+    --prism-blue: #0550ae;
+    --prism-indigo: #0a3069;
+    --prism-purple: #8250df;
+    --prism-brown: #953800;
+}
+
+.dark {
+    --prism-bg-title: #242429;
+    --prism-fg-default: #f4f4f5;
+    --prism-bg-code-block: #18181b;
+    --prism-bg-inline-code-block: rgb(175 184 193 / 20%);
+    --prism-gray: #768390;
+    --prism-red: #f47067;
+    --prism-green: #8ddb8c;
+    --prism-blue: #96d0ff;
+    --prism-indigo: #6cb6ff;
+    --prism-purple: #dcbdfb;
+    --prism-brown: #f69d50;
+}
+
+.prose {
+    @apply dark:prose-invert;
+}
+
+.prose > p > img {
+    @apply w-full;
+}
+
+.rehype-code-title {
+    width: 100%;
+    background-color: var(--prism-bg-title);
+    color: var(--prism-fg-default);
+    font-size: 0.875rem;
+    font-weight: bold;
+    border-top-left-radius: 0.3em;
+    border-top-right-radius: 0.3em;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+}
+
+.rehype-code-title + pre {
+    margin-top: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+code[class*='language-'],
+pre[class*='language-'] {
+    background-color: var(--prism-bg-code-block);
+    color: var(--prism-fg-default);
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    word-spacing: normal;
+    word-break: normal;
+    line-height: 1.5;
+    tab-size: 2;
+    hyphens: none;
+}
+
+/* Code blocks */
+pre[class*='language-'] {
+    font-size: 0.875rem;
+    font-family: 'Fira Code', 'Fira Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+    padding: 1em;
+    margin: 0.5em 0;
+    overflow: auto;
+    border-radius: 0.3em;
+}
+
+/* Inline code */
+.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+    font-size: 1rem;
+    background-color: var(--prism-bg-inline-code-block);
+    padding: 0.2em 0.3em;
+    border-radius: 0.3em;
+    white-space: normal;
+}
+
+.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *))::before,
+.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *))::after {
+    content: none;
+}
+
+.code-highlight {
+    float: left;
+    min-width: 100%;
+}
+
+.code-line {
+    display: block;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: -16px;
+    margin-right: -16px;
+    /* Set placeholder for highlight accent border color to transparent */
+    border-left: 4px solid transparent;
+}
+
+.code-line.inserted {
+    /* Set inserted line (+) color */
+    background-color: var(--prism-green);
+}
+
+.code-line.deleted {
+    /* Set deleted line (-) color */
+    background-color: var(--prism-red);
+}
+
+.highlight-line {
+    margin-left: -16px;
+    margin-right: -16px;
+    /* Set highlight bg color */
+    background-color: var(--prism-bg-inline-code-block);
+    /* Set highlight accent border color */
+    border-left: 4px solid var(--prism-blue);
+}
+
+.line-number::before {
+    display: inline-block;
+    width: 1rem;
+    text-align: right;
+    margin-right: 16px;
+    margin-left: -8px;
+    /* Line number color */
+    color: rgb(156, 163, 175);
+    content: attr(line);
+}
+
+.token.comment,
+.token.prolog,
+.token.cdata {
+    color: var(--prism-gray);
+}
+
+.token.doctype,
+.token.punctuation,
+.token.entity {
+    color: var(--prism-fg-default);
+}
+
+.token.attr-name,
+.token.class-name,
+.token.boolean,
+.token.constant,
+.token.number,
+.token.atrule {
+    color: var(--prism-blue);
+}
+
+.token.keyword {
+    color: var(--prism-indigo);
+}
+
+.token.property,
+.token.tag,
+.token.symbol,
+.token.deleted,
+.token.important {
+    color: var(--prism-green);
+}
+
+.token.selector,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted,
+.token.regex,
+.token.attr-value,
+.token.attr-value > .token.punctuation {
+    color: var(--prism-blue);
+}
+
+.token.variable,
+.token.operator,
+.token.function {
+    color: var(--prism-indigo);
+}
+
+.token.url {
+    color: var(--prism-green);
+}
+
+/* HTML overrides */
+.token.attr-value > .token.punctuation.attr-equals,
+.token.special-attr > .token.attr-value > .token.value.css {
+    color: var(--prism-fg-default);
+}
+
+/* CSS overrides */
+.language-css .token.selector {
+    color: var(--prism-green);
+}
+
+.language-css .token.property {
+    color: var(--prism-blue);
+}
+
+.language-css .token.important,
+.language-css .token.atrule .token.rule {
+    color: var(--prism-red);
+}
+
+/* JS overrides */
+.language-js .token.keyword,
+.language-javascript .token.keyword {
+    color: var(--prism-red);
+}
+
+.language-js .token.operator,
+.language-js .token.constant,
+.language-js .token.boolean,
+.language-js .token.number,
+.language-js .token.atrule,
+.language-javascript .token.operator,
+.language-javascript .token.constant,
+.language-javascript .token.boolean,
+.language-javascript .token.number,
+.language-javascript .token.atrule {
+    color: var(--prism-blue);
+}
+
+.language-js .token.function,
+.language-javascript .token.function {
+    color: var(--prism-purple);
+}
+
+.language-js .token.attr-name,
+.language-js .token.class-name,
+.language-js .token.function-variable,
+.language-javascript .token.attr-name,
+.language-javascript .token.class-name,
+.language-javascript .token.function-variable {
+    color: var(--prism-brown);
+}
+
+/* JSX overrides */
+.language-jsx .token.keyword {
+    color: var(--prism-red);
+}
+
+.language-jsx .token.function {
+    color: var(--prism-purple);
+}
+
+.language-jsx .token.function-variable {
+    color: var(--prism-brown);
+}
+
+.language-jsx .token.punctuation {
+    color: var(--prism-blue);
+}
+
+.language-jsx .token.attr-name,
+.language-jsx .token.class-name {
+    color: var(--prism-green);
+}
+
+.language-jsx .token.string {
+    color: var(--prism-indigo);
+}
+
+/* JSON overrides */
+.language-json .token.operator {
+    color: var(--prism-fg-default);
+}
+
+.language-json .token.null.keyword {
+    color: var(--prism-blue);
+}
+
+/* Java overrides */
+.language-java .token.keyword {
+    color: var(--prism-red);
+}
+
+.language-java .token.operator,
+.language-java .token.constant,
+.language-java .token.boolean,
+.language-java .token.number,
+.language-java .token.atrule {
+    color: var(--prism-blue);
+}
+
+.language-java .token.function {
+    color: var(--prism-purple);
+}
+
+.language-java .token.attr-name,
+.language-java .token.function-variable {
+    color: var(--prism-green);
+}
+
+/* Kotlin overrides */
+.language-kotlin .token.keyword {
+    color: var(--prism-red);
+}
+
+.language-kotlin .token.operator,
+.language-kotlin .token.constant,
+.language-kotlin .token.boolean,
+.language-kotlin .token.number,
+.language-kotlin .token.atrule {
+    color: var(--prism-blue);
+}
+
+.language-kotlin .token.function {
+    color: var(--prism-purple);
+}
+
+.language-kotlin .token.attr-name,
+.language-kotlin .token.function-variable {
+    color: var(--prism-green);
+}
+
+/* Go overrides */
+.language-go .token.keyword {
+    color: var(--prism-red);
+}
+
+.language-go .token.operator,
+.language-go .token.constant,
+.language-go .token.boolean,
+.language-go .token.number,
+.language-go .token.atrule {
+    color: var(--prism-blue);
+}
+
+.language-go .token.function {
+    color: var(--prism-purple);
+}
+
+.language-go .token.attr-name,
+.language-go .token.function-variable {
+    color: var(--prism-green);
+}
+
+/* YAML overrides */
+.language-yml .token.atrule,
+.language-yaml .token.atrule {
+    color: var(--prism-green);
+}
+
+/* Dockerfile overrides */
+.language-dockerfile .token.keyword {
+    color: var(--prism-red);
+}
+
+.language-dockerfile .token.function {
+    color: var(--prism-purple);
+}
+
+.language-dockerfile .token.punctuation {
+    color: var(--prism-blue);
+}
+
+.language-dockerfile .token.attr-name,
+.language-dockerfile .token.class-name {
+    color: var(--prism-green);
+}
+
+.language-dockerfile .token.string {
+    color: var(--prism-indigo);
+}
+
+/* HCL overrides */
+.language-hcl .token.keyword {
+    color: var(--prism-red);
+}
+
+.language-hcl .token.keyword:not(:has(span)) {
+    color: var(--prism-purple);
+}
+
+.language-hcl .token.string {
+    color: var(--prism-indigo);
+}
+
+.language-hcl .token.property,
+.language-hcl .token.punctuation {
+    color: var(--prism-fg-default);
+}
+
+/* General */
+.token.bold {
+    font-weight: bold;
+}
+
+.token.comment,
+.token.italic {
+    font-style: italic;
+}
+
+.token.entity {
+    cursor: help;
+}
+
+.token.namespace {
+    opacity: 0.8;
+}

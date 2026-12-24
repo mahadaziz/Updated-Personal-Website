@@ -1,0 +1,419 @@
+/*
+ * The multiviewer wall.
+ *
+ * Geometry comes from layouts.ts as custom properties on each tile (--x --y --w --h for the wide
+ * layout, --mx --my --mw --mh for phones), in units of 1% of the wall's width. CSS turns them
+ * into a position and size with container units and animates the change, so tiles glide and
+ * resize without any measuring or animation code, and a transition that is interrupted simply
+ * carries on from where it is.
+ *
+ * Position is a transform. Size is real width and height rather than a scale, so the picture
+ * re-fits and the label stays sharp at every frame; with eight tiles that costs nothing.
+ */
+
+.wall-frame {
+    grid-area: wall;
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+}
+
+.wall {
+    --wall-gap: 6px;
+    --wall-time: 480ms;
+
+    padding: calc(var(--wall-gap) / 2);
+    border-radius: 6px;
+    background: var(--screen);
+    color: var(--screen-ink);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/*
+ * One wall unit. The stage measures against the frame around it, the tiles against the stage,
+ * so each has its own definition and anything built from it is declared for both.
+ */
+.wall-stage {
+    --u: calc((100cqw - var(--wall-gap)) / 100);
+}
+
+.wall-tile {
+    --u: 1cqw;
+}
+
+/*
+ * Phones: how tall the main picture is. As tall as its occupant asks for (--m-main), but no
+ * taller than leaves the strip, and a first sight of what follows, on the screen; and never
+ * shorter than square, so the portrait is not squeezed into a wide frame on a short phone.
+ */
+.wall-stage,
+.wall-tile {
+    --main-h: min(
+        calc(var(--m-main) * var(--u)),
+        max(calc(100 * var(--u)), calc(100svh - var(--header-height) - 5.5rem - var(--m-strip) * var(--u)))
+    );
+}
+
+.wall-stage {
+    position: relative;
+    container-type: size;
+    height: calc(var(--main-h) + var(--m-strip) * var(--u));
+    transition: height var(--wall-time) var(--glide);
+}
+
+.wall-tile {
+    position: absolute;
+    top: 0;
+    left: 0;
+    container: tile / size;
+    width: calc(var(--mw) * 1cqw);
+    /* --strip is 0 for the main picture and 1 for the tiles under it. */
+    height: calc(var(--main-h) * (1 - var(--strip)) + var(--mh) * 1cqw);
+    padding: calc(var(--wall-gap) / 2);
+    transform: translate(calc(var(--mx) * 1cqw), calc(var(--main-h) * var(--strip) + var(--my) * 1cqw));
+    /* The drag offset and the lift are separate from the slot position, so each can animate alone. */
+    translate: var(--dx, 0px) var(--dy, 0px);
+    transition:
+        transform var(--wall-time) var(--glide),
+        width var(--wall-time) var(--glide),
+        height var(--wall-time) var(--glide),
+        translate var(--wall-time) var(--glide),
+        scale 180ms ease;
+}
+
+@media (width >= 48rem) {
+    .wall-stage {
+        height: calc(var(--d-total) * var(--u));
+    }
+
+    .wall-tile {
+        width: calc(var(--w) * 1cqw);
+        height: calc(var(--h) * 1cqw);
+        transform: translate(calc(var(--x) * 1cqw), calc(var(--y) * 1cqw));
+    }
+
+    /* Changing layout moves everything, so the tiles set off one after another. */
+    .wall[data-stagger] .wall-tile {
+        transition-delay: calc(var(--slot) * 22ms);
+    }
+}
+
+/* The moved tile stays above its neighbours while it glides home. */
+.wall-tile[data-top] {
+    z-index: 10;
+}
+
+.wall-tile[data-picked] {
+    z-index: 20;
+    scale: 1.03;
+}
+
+.wall-tile[data-dragging] {
+    z-index: 30;
+    scale: 1.04;
+    cursor: grabbing;
+    transition: scale 180ms ease;
+}
+
+.wall-tile[data-target] {
+    scale: 0.96;
+}
+
+/* Where a dragged tile would land: a frame drawn above everything, the dragged tile included. */
+.wall-drop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: calc(var(--w, 0) * 1cqw);
+    height: calc(var(--h, 0) * 1cqw);
+    padding: calc(var(--wall-gap) / 2);
+    transform: translate(calc(var(--x, 0) * 1cqw), calc(var(--y, 0) * 1cqw));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+}
+
+.wall-drop::after {
+    content: '';
+    display: block;
+    height: 100%;
+    border: 3px solid var(--lamp-ready);
+    border-radius: 3px;
+    box-shadow:
+        0 0 0 1px var(--screen),
+        inset 0 0 0 1px var(--screen);
+}
+
+.wall-drop[data-on] {
+    opacity: 1;
+}
+
+/* ---------- A tile: picture, with its label under it ---------- */
+
+.wall-face {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #000;
+    color: inherit;
+    text-decoration: none;
+    outline-offset: 1px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.wall-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--screen-line);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+/* Tally: a red frame and a lit lamp on the projects with a live demo. */
+.wall-tile[data-live] .wall-face::after {
+    border: 2px solid var(--lamp-live);
+}
+
+/* Ready: green on hover, on keyboard focus, and on the tile that is picked up. */
+.wall-face:focus-visible,
+.wall-tile[data-picked] .wall-face,
+.wall-tile[data-dragging] .wall-face {
+    outline: 3px solid var(--lamp-ready);
+}
+
+.wall-tile[data-dragging] .wall-face,
+.wall-tile[data-picked] .wall-face {
+    box-shadow: 0 16px 36px rgb(0 0 0 / 0.75);
+}
+
+@media (hover: hover) {
+    .wall-face:hover {
+        outline: 2px solid var(--lamp-ready);
+    }
+}
+
+@media (width >= 48rem) and (hover: hover) and (pointer: fine) {
+    .wall-face {
+        cursor: grab;
+    }
+
+    .wall-tile[data-dragging] .wall-face {
+        cursor: grabbing;
+    }
+}
+
+/*
+ * The picture. It fills its frame when the shapes are close, cropping a little. When they are
+ * far apart (a wide diagram dragged into the tall slot, the portrait into a wide one) it is
+ * shown whole instead, on its own background colour. How much may be cropped is set per
+ * direction: --zoom-x when filling would cut the sides, --zoom-y when it would cut the top and
+ * bottom. Diagrams lose words at the sides, so they get very little of the first. One formula
+ * covers every case, so the picture changes size smoothly while its tile is resizing.
+ */
+.wall-picture {
+    position: relative;
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+    container-type: size;
+    background: var(--backdrop, #000);
+}
+
+.wall-picture > img {
+    /* How wide the picture is when it is exactly as tall as its frame. */
+    --at-full-height: calc(100cqh * var(--ratio));
+    --img-w: max(
+        min(calc(100cqw * var(--zoom-x)), var(--at-full-height)),
+        min(calc(var(--at-full-height) * var(--zoom-y)), 100cqw)
+    );
+    --img-h: calc(var(--img-w) / var(--ratio));
+
+    position: absolute;
+    top: max(calc((100cqh - var(--img-h)) / 2), calc((100cqh - var(--img-h)) * var(--focus)));
+    left: calc((100cqw - var(--img-w)) / 2);
+    width: var(--img-w);
+    max-width: none;
+    height: var(--img-h);
+}
+
+.wall-label,
+.wall-caption {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    min-width: 0;
+    min-height: 1.625rem;
+    padding: 0 0.5rem;
+    background: var(--screen-label);
+    font-size: 0.8125rem;
+    font-stretch: 72%;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.wall-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* As a label the name is ordinary running text, so "Hi, I'm Mahad Aziz" spaces and wraps as one phrase. */
+.wall-caption {
+    display: block;
+    overflow: hidden;
+    line-height: 1.625rem;
+    text-overflow: ellipsis;
+}
+
+/*
+ * Narrow tiles (the strip on a phone) give the label two lines, so "Distributed Rate Limiter"
+ * is not cut down to "Distributed…". Every label in the strip is that tall, to keep the rows even.
+ */
+@container tile (width < 9rem) {
+    .wall-label,
+    .wall-caption {
+        align-items: flex-start;
+        gap: 0.3125rem;
+        min-height: 2rem;
+        padding: 0.3125rem 0.375rem 0;
+        font-size: 0.6875rem;
+        font-stretch: 64%;
+        letter-spacing: 0.015em;
+        line-height: 1.12;
+        white-space: normal;
+    }
+
+    .wall-title,
+    .wall-caption {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .wall-caption {
+        padding-bottom: 0;
+        line-height: 1.12;
+    }
+
+    .wall-label .lamp {
+        width: 0.375rem;
+        height: 0.375rem;
+        margin-top: 0.125rem;
+    }
+}
+
+/*
+ * The name. In a small tile it is that tile's label like any other. Once the portrait has room
+ * it becomes an on-screen name caption: two plates over the lower third of the picture.
+ */
+@container tile (width >= 12rem) and (height >= 16rem) {
+    .wall-caption {
+        position: absolute;
+        bottom: 7%;
+        left: 0;
+        display: grid;
+        justify-items: start;
+        gap: 0;
+        max-width: 94%;
+        min-height: 0;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .wall-caption-greeting {
+        padding: 0.3em 0.8em 0.28em;
+        background: var(--screen-ink);
+        color: #0a0a0a;
+        font-size: clamp(0.8125rem, 4.4cqw, 1.0625rem);
+    }
+
+    .wall-caption-name {
+        padding: 0.2em 0.5em 0.24em 0.48em;
+        background: rgb(10 10 10 / 0.94);
+        color: #fff;
+        font-size: clamp(1.25rem, 9.6cqw, 2.625rem);
+        font-stretch: 125%;
+        font-weight: 800;
+        letter-spacing: -0.012em;
+        line-height: 1.02;
+    }
+}
+
+/* ---------- Moving a tile without dragging ---------- */
+
+.wall-move {
+    display: none;
+}
+
+@media (width >= 48rem) {
+    .wall-label {
+        padding-right: 2rem;
+    }
+
+    .wall-move {
+        position: absolute;
+        right: calc(var(--wall-gap) / 2);
+        bottom: calc(var(--wall-gap) / 2);
+        display: grid;
+        place-items: center;
+        width: 1.625rem;
+        height: 1.625rem;
+        border-radius: 3px;
+        color: var(--screen-ink-2);
+        cursor: pointer;
+    }
+
+    .wall-move:hover,
+    .wall-move:focus-visible,
+    .wall-move[aria-pressed='true'] {
+        background: var(--lamp-ready);
+        color: #000;
+        outline: none;
+    }
+
+    .wall-move:focus-visible {
+        box-shadow:
+            0 0 0 2px #000,
+            0 0 0 4px var(--lamp-ready);
+    }
+
+    /* Over the picture rather than a label strip, the handle needs its own backing. */
+    .wall-tile[data-portrait] .wall-move:not(:hover, :focus-visible, [aria-pressed='true']) {
+        background: rgb(10 10 10 / 0.8);
+        color: var(--screen-ink);
+    }
+
+    @container tile (width < 9rem) {
+        .wall-label {
+            padding-right: 1.75rem;
+        }
+    }
+}
+
+/* ---------- Layout switcher ---------- */
+
+.wall-controls {
+    grid-area: controls;
+    display: none;
+}
+
+@media (width >= 48rem) {
+    .wall-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+}

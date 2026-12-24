@@ -1,39 +1,41 @@
 import { contact } from '@/data'
-import NextLink from 'next/link'
+import { REPOSITORY_URL } from '@/data/links'
 
 export const Footer = () => {
     const date = new Date().getFullYear()
 
     return (
-        <footer className="w-full border-t bg-background">
-            <div className="container flex h-full flex-col items-center justify-between space-y-2 py-4 md:flex-row md:space-y-0">
-                <div className="flex flex-col items-center space-y-2 md:items-start">
+        <footer className="w-full border-t border-line">
+            <div className="page flex flex-col items-start justify-between gap-4 py-6 text-[0.9375rem] text-ink-2 md:flex-row md:items-center">
+                <div className="flex flex-col gap-1">
                     <p>&copy; {date} Mahad Aziz, All Rights Reserved</p>
                     <p>
                         This website is open source.{' '}
-                        <NextLink
-                            href="https://github.com/mahadaziz/Updated-Personal-Website"
-                            target="_blank"
-                            className="link"
-                            aria-label="GitHub repository"
-                        >
-                            View on GitHub
-                        </NextLink>
-                    </p>
-                </div>
-                <div className="flex space-x-4">
-                    {contact.map((item) => (
-                        <NextLink
-                            key={item.link}
-                            href={item.link}
+                        <a
+                            href={REPOSITORY_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={item.label}
+                            className="text-link text-ink"
                         >
-                            <span className={`${item.icon} size-6`} />
-                        </NextLink>
-                    ))}
+                            View on GitHub
+                        </a>
+                    </p>
                 </div>
+                <ul className="-ml-2.5 flex md:ml-0">
+                    {contact.map((item) => (
+                        <li key={item.link}>
+                            <a
+                                href={item.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={item.label}
+                                className="grid size-11 place-items-center rounded-md text-ink transition-shadow duration-150 hover:shadow-[0_0_0_2px_var(--ready)]"
+                            >
+                                <span aria-hidden className={`${item.icon} size-6`} />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </footer>
     )

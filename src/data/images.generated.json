@@ -1,0 +1,601 @@
+{
+    "/images/profilepic.jpg": {
+        "width": 1242,
+        "height": 2208,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/profilepic-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/profilepic-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/profilepic-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/profilepic-1080.webp"
+            },
+            {
+                "w": 1242,
+                "src": "/images/gen/profilepic-1242.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/profilepic-full.webp",
+            "width": 1242,
+            "height": 2208
+        },
+        "background": null,
+        "hash": "6a8ec501d637"
+    },
+    "/images/projects/2048-game-copy.png": {
+        "width": 1024,
+        "height": 553,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/2048-game-copy-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/2048-game-copy-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/2048-game-copy-720.webp"
+            },
+            {
+                "w": 1024,
+                "src": "/images/gen/projects/2048-game-copy-1024.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/2048-game-copy-full.webp",
+            "width": 1024,
+            "height": 553
+        },
+        "background": "#e6b317",
+        "hash": "2814d2cca771"
+    },
+    "/images/projects/agentic-dev-workflow.png": {
+        "width": 2400,
+        "height": 1500,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/agentic-dev-workflow-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/agentic-dev-workflow-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/agentic-dev-workflow-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/agentic-dev-workflow-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/agentic-dev-workflow-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/agentic-dev-workflow-full.webp",
+            "width": 2400,
+            "height": 1500
+        },
+        "background": "#111315",
+        "hash": "2fb77a2edc5f"
+    },
+    "/images/projects/algorithm.webp": {
+        "width": 1280,
+        "height": 867,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/algorithm-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/algorithm-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/algorithm-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/algorithm-1080.webp"
+            },
+            {
+                "w": 1280,
+                "src": "/images/gen/projects/algorithm-1280.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/algorithm-full.webp",
+            "width": 1280,
+            "height": 867
+        },
+        "background": "#ffc94d",
+        "hash": "879990842f11"
+    },
+    "/images/projects/cinema.jpg": {
+        "width": 5000,
+        "height": 3156,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/cinema-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/cinema-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/cinema-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/cinema-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/cinema-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/cinema-full.webp",
+            "width": 2400,
+            "height": 1515
+        },
+        "background": null,
+        "hash": "2d04c3c78fc8"
+    },
+    "/images/projects/code-recall.png": {
+        "width": 2400,
+        "height": 1500,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/code-recall-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/code-recall-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/code-recall-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/code-recall-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/code-recall-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/code-recall-full.webp",
+            "width": 2400,
+            "height": 1500
+        },
+        "background": "#121315",
+        "hash": "25c73ea84c47"
+    },
+    "/images/projects/collabspace.png": {
+        "width": 2400,
+        "height": 1500,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/collabspace-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/collabspace-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/collabspace-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/collabspace-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/collabspace-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/collabspace-full.webp",
+            "width": 2400,
+            "height": 1500
+        },
+        "background": "#ffd83d",
+        "hash": "ee8c68e3e7bf"
+    },
+    "/images/projects/course-data.jpg": {
+        "width": 1024,
+        "height": 524,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/course-data-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/course-data-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/course-data-720.webp"
+            },
+            {
+                "w": 1024,
+                "src": "/images/gen/projects/course-data-1024.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/course-data-full.webp",
+            "width": 1024,
+            "height": 524
+        },
+        "background": null,
+        "hash": "59dca43a420b"
+    },
+    "/images/projects/insurance-data.png": {
+        "width": 2611,
+        "height": 1366,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/insurance-data-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/insurance-data-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/insurance-data-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/insurance-data-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/insurance-data-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/insurance-data-full.webp",
+            "width": 2400,
+            "height": 1256
+        },
+        "background": "#0f256e",
+        "hash": "33865b5b7e5c"
+    },
+    "/images/projects/journeyai-dashboard.png": {
+        "width": 1440,
+        "height": 960,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/journeyai-dashboard-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/journeyai-dashboard-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/journeyai-dashboard-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/journeyai-dashboard-1080.webp"
+            },
+            {
+                "w": 1440,
+                "src": "/images/gen/projects/journeyai-dashboard-1440.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/journeyai-dashboard-full.webp",
+            "width": 1440,
+            "height": 960
+        },
+        "background": null,
+        "hash": "ca08d30d5454"
+    },
+    "/images/projects/operating-system.webp": {
+        "width": 828,
+        "height": 466,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/operating-system-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/operating-system-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/operating-system-720.webp"
+            },
+            {
+                "w": 828,
+                "src": "/images/gen/projects/operating-system-828.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/operating-system-full.webp",
+            "width": 828,
+            "height": 466
+        },
+        "background": null,
+        "hash": "9f5d96c7d61e"
+    },
+    "/images/projects/personal-website.PNG": {
+        "width": 1440,
+        "height": 810,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/personal-website-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/personal-website-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/personal-website-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/personal-website-1080.webp"
+            },
+            {
+                "w": 1440,
+                "src": "/images/gen/projects/personal-website-1440.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/personal-website-full.webp",
+            "width": 1440,
+            "height": 810
+        },
+        "background": null,
+        "hash": "0d93759f9c86"
+    },
+    "/images/projects/projectile-motion-copy.png": {
+        "width": 447,
+        "height": 254,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/projectile-motion-copy-240.webp"
+            },
+            {
+                "w": 447,
+                "src": "/images/gen/projects/projectile-motion-copy-447.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/projectile-motion-copy-full.webp",
+            "width": 447,
+            "height": 254
+        },
+        "background": null,
+        "hash": "98d8f451a3aa"
+    },
+    "/images/projects/rate-limiter.png": {
+        "width": 2400,
+        "height": 1500,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/rate-limiter-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/rate-limiter-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/rate-limiter-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/rate-limiter-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/rate-limiter-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/rate-limiter-full.webp",
+            "width": 2400,
+            "height": 1500
+        },
+        "background": "#111315",
+        "hash": "369a82f350c3"
+    },
+    "/images/projects/rental-booking-system.png": {
+        "width": 1000,
+        "height": 1525,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/rental-booking-system-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/rental-booking-system-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/rental-booking-system-720.webp"
+            },
+            {
+                "w": 1000,
+                "src": "/images/gen/projects/rental-booking-system-1000.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/rental-booking-system-full.webp",
+            "width": 1000,
+            "height": 1525
+        },
+        "background": "#181c1f",
+        "hash": "c92169b7d0d1"
+    },
+    "/images/projects/social-media.webp": {
+        "width": 1480,
+        "height": 987,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/social-media-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/social-media-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/social-media-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/social-media-1080.webp"
+            },
+            {
+                "w": 1480,
+                "src": "/images/gen/projects/social-media-1480.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/social-media-full.webp",
+            "width": 1480,
+            "height": 987
+        },
+        "background": null,
+        "hash": "6109b481b41e"
+    },
+    "/images/projects/solar-system.jfif": {
+        "width": 3000,
+        "height": 1688,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/solar-system-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/solar-system-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/solar-system-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/solar-system-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/solar-system-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/solar-system-full.webp",
+            "width": 2400,
+            "height": 1350
+        },
+        "background": null,
+        "hash": "eca0bdc478c5"
+    },
+    "/images/projects/text-adventure-game.png": {
+        "width": 1397,
+        "height": 846,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/text-adventure-game-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/text-adventure-game-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/text-adventure-game-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/text-adventure-game-1080.webp"
+            },
+            {
+                "w": 1397,
+                "src": "/images/gen/projects/text-adventure-game-1397.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/text-adventure-game-full.webp",
+            "width": 1397,
+            "height": 846
+        },
+        "background": null,
+        "hash": "d6c369444714"
+    },
+    "/images/projects/work-log-summarizer.png": {
+        "width": 2400,
+        "height": 1500,
+        "variants": [
+            {
+                "w": 240,
+                "src": "/images/gen/projects/work-log-summarizer-240.webp"
+            },
+            {
+                "w": 480,
+                "src": "/images/gen/projects/work-log-summarizer-480.webp"
+            },
+            {
+                "w": 720,
+                "src": "/images/gen/projects/work-log-summarizer-720.webp"
+            },
+            {
+                "w": 1080,
+                "src": "/images/gen/projects/work-log-summarizer-1080.webp"
+            },
+            {
+                "w": 1600,
+                "src": "/images/gen/projects/work-log-summarizer-1600.webp"
+            }
+        ],
+        "full": {
+            "src": "/images/gen/projects/work-log-summarizer-full.webp",
+            "width": 2400,
+            "height": 1500
+        },
+        "background": "#111315",
+        "hash": "1fc6353c820d"
+    }
+}
