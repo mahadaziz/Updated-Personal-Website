@@ -5,23 +5,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/profilepic-240.webp"
+                "src": "/images/gen/profilepic-240.webp",
+                "avif": "/images/gen/profilepic-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/profilepic-480.webp"
+                "src": "/images/gen/profilepic-480.webp",
+                "avif": "/images/gen/profilepic-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/profilepic-720.webp"
+                "src": "/images/gen/profilepic-720.webp",
+                "avif": "/images/gen/profilepic-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/profilepic-1080.webp"
+                "src": "/images/gen/profilepic-1080.webp",
+                "avif": "/images/gen/profilepic-1080.avif"
             },
             {
                 "w": 1242,
-                "src": "/images/gen/profilepic-1242.webp"
+                "src": "/images/gen/profilepic-1242.webp",
+                "avif": "/images/gen/profilepic-1242.avif"
             }
         ],
         "full": {
@@ -29,8 +34,40 @@
             "width": 1242,
             "height": 2208
         },
+        "phone": {
+            "width": 1242,
+            "height": 1592,
+            "focus": 0.42,
+            "variants": [
+                {
+                    "w": 240,
+                    "src": "/images/gen/profilepic-phone-240.webp",
+                    "avif": "/images/gen/profilepic-phone-240.avif"
+                },
+                {
+                    "w": 480,
+                    "src": "/images/gen/profilepic-phone-480.webp",
+                    "avif": "/images/gen/profilepic-phone-480.avif"
+                },
+                {
+                    "w": 720,
+                    "src": "/images/gen/profilepic-phone-720.webp",
+                    "avif": "/images/gen/profilepic-phone-720.avif"
+                },
+                {
+                    "w": 1080,
+                    "src": "/images/gen/profilepic-phone-1080.webp",
+                    "avif": "/images/gen/profilepic-phone-1080.avif"
+                },
+                {
+                    "w": 1242,
+                    "src": "/images/gen/profilepic-phone-1242.webp",
+                    "avif": "/images/gen/profilepic-phone-1242.avif"
+                }
+            ]
+        },
         "background": null,
-        "hash": "6a8ec501d637"
+        "hash": "7af6c90c2a5c"
     },
     "/images/projects/2048-game-copy.png": {
         "width": 1024,
@@ -38,19 +75,23 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/2048-game-copy-240.webp"
+                "src": "/images/gen/projects/2048-game-copy-240.webp",
+                "avif": "/images/gen/projects/2048-game-copy-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/2048-game-copy-480.webp"
+                "src": "/images/gen/projects/2048-game-copy-480.webp",
+                "avif": "/images/gen/projects/2048-game-copy-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/2048-game-copy-720.webp"
+                "src": "/images/gen/projects/2048-game-copy-720.webp",
+                "avif": "/images/gen/projects/2048-game-copy-720.avif"
             },
             {
                 "w": 1024,
-                "src": "/images/gen/projects/2048-game-copy-1024.webp"
+                "src": "/images/gen/projects/2048-game-copy-1024.webp",
+                "avif": "/images/gen/projects/2048-game-copy-1024.avif"
             }
         ],
         "full": {
@@ -59,7 +100,7 @@
             "height": 553
         },
         "background": "#e6b317",
-        "hash": "2814d2cca771"
+        "hash": "029c9baeb671"
     },
     "/images/projects/agentic-dev-workflow.png": {
         "width": 2400,
@@ -67,23 +108,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/agentic-dev-workflow-240.webp"
+                "src": "/images/gen/projects/agentic-dev-workflow-240.webp",
+                "avif": "/images/gen/projects/agentic-dev-workflow-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/agentic-dev-workflow-480.webp"
+                "src": "/images/gen/projects/agentic-dev-workflow-480.webp",
+                "avif": "/images/gen/projects/agentic-dev-workflow-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/agentic-dev-workflow-720.webp"
+                "src": "/images/gen/projects/agentic-dev-workflow-720.webp",
+                "avif": "/images/gen/projects/agentic-dev-workflow-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/agentic-dev-workflow-1080.webp"
+                "src": "/images/gen/projects/agentic-dev-workflow-1080.webp",
+                "avif": "/images/gen/projects/agentic-dev-workflow-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/agentic-dev-workflow-1600.webp"
+                "src": "/images/gen/projects/agentic-dev-workflow-1600.webp",
+                "avif": "/images/gen/projects/agentic-dev-workflow-1600.avif"
             }
         ],
         "full": {
@@ -92,7 +138,7 @@
             "height": 1500
         },
         "background": "#111315",
-        "hash": "2fb77a2edc5f"
+        "hash": "6126b5f97577"
     },
     "/images/projects/algorithm.webp": {
         "width": 1280,
@@ -100,23 +146,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/algorithm-240.webp"
+                "src": "/images/gen/projects/algorithm-240.webp",
+                "avif": "/images/gen/projects/algorithm-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/algorithm-480.webp"
+                "src": "/images/gen/projects/algorithm-480.webp",
+                "avif": "/images/gen/projects/algorithm-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/algorithm-720.webp"
+                "src": "/images/gen/projects/algorithm-720.webp",
+                "avif": "/images/gen/projects/algorithm-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/algorithm-1080.webp"
+                "src": "/images/gen/projects/algorithm-1080.webp",
+                "avif": "/images/gen/projects/algorithm-1080.avif"
             },
             {
                 "w": 1280,
-                "src": "/images/gen/projects/algorithm-1280.webp"
+                "src": "/images/gen/projects/algorithm-1280.webp",
+                "avif": "/images/gen/projects/algorithm-1280.avif"
             }
         ],
         "full": {
@@ -125,7 +176,7 @@
             "height": 867
         },
         "background": "#ffc94d",
-        "hash": "879990842f11"
+        "hash": "a1880308fa0c"
     },
     "/images/projects/cinema.jpg": {
         "width": 5000,
@@ -133,23 +184,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/cinema-240.webp"
+                "src": "/images/gen/projects/cinema-240.webp",
+                "avif": "/images/gen/projects/cinema-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/cinema-480.webp"
+                "src": "/images/gen/projects/cinema-480.webp",
+                "avif": "/images/gen/projects/cinema-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/cinema-720.webp"
+                "src": "/images/gen/projects/cinema-720.webp",
+                "avif": "/images/gen/projects/cinema-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/cinema-1080.webp"
+                "src": "/images/gen/projects/cinema-1080.webp",
+                "avif": "/images/gen/projects/cinema-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/cinema-1600.webp"
+                "src": "/images/gen/projects/cinema-1600.webp",
+                "avif": "/images/gen/projects/cinema-1600.avif"
             }
         ],
         "full": {
@@ -158,7 +214,7 @@
             "height": 1515
         },
         "background": null,
-        "hash": "2d04c3c78fc8"
+        "hash": "a3af524722d8"
     },
     "/images/projects/code-recall.png": {
         "width": 2400,
@@ -166,23 +222,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/code-recall-240.webp"
+                "src": "/images/gen/projects/code-recall-240.webp",
+                "avif": "/images/gen/projects/code-recall-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/code-recall-480.webp"
+                "src": "/images/gen/projects/code-recall-480.webp",
+                "avif": "/images/gen/projects/code-recall-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/code-recall-720.webp"
+                "src": "/images/gen/projects/code-recall-720.webp",
+                "avif": "/images/gen/projects/code-recall-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/code-recall-1080.webp"
+                "src": "/images/gen/projects/code-recall-1080.webp",
+                "avif": "/images/gen/projects/code-recall-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/code-recall-1600.webp"
+                "src": "/images/gen/projects/code-recall-1600.webp",
+                "avif": "/images/gen/projects/code-recall-1600.avif"
             }
         ],
         "full": {
@@ -191,7 +252,7 @@
             "height": 1500
         },
         "background": "#121315",
-        "hash": "25c73ea84c47"
+        "hash": "5f39a64be722"
     },
     "/images/projects/collabspace.png": {
         "width": 2400,
@@ -199,23 +260,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/collabspace-240.webp"
+                "src": "/images/gen/projects/collabspace-240.webp",
+                "avif": "/images/gen/projects/collabspace-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/collabspace-480.webp"
+                "src": "/images/gen/projects/collabspace-480.webp",
+                "avif": "/images/gen/projects/collabspace-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/collabspace-720.webp"
+                "src": "/images/gen/projects/collabspace-720.webp",
+                "avif": "/images/gen/projects/collabspace-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/collabspace-1080.webp"
+                "src": "/images/gen/projects/collabspace-1080.webp",
+                "avif": "/images/gen/projects/collabspace-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/collabspace-1600.webp"
+                "src": "/images/gen/projects/collabspace-1600.webp",
+                "avif": "/images/gen/projects/collabspace-1600.avif"
             }
         ],
         "full": {
@@ -224,7 +290,7 @@
             "height": 1500
         },
         "background": "#ffd83d",
-        "hash": "ee8c68e3e7bf"
+        "hash": "33521b3a9c88"
     },
     "/images/projects/course-data.jpg": {
         "width": 1024,
@@ -232,19 +298,23 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/course-data-240.webp"
+                "src": "/images/gen/projects/course-data-240.webp",
+                "avif": "/images/gen/projects/course-data-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/course-data-480.webp"
+                "src": "/images/gen/projects/course-data-480.webp",
+                "avif": "/images/gen/projects/course-data-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/course-data-720.webp"
+                "src": "/images/gen/projects/course-data-720.webp",
+                "avif": "/images/gen/projects/course-data-720.avif"
             },
             {
                 "w": 1024,
-                "src": "/images/gen/projects/course-data-1024.webp"
+                "src": "/images/gen/projects/course-data-1024.webp",
+                "avif": "/images/gen/projects/course-data-1024.avif"
             }
         ],
         "full": {
@@ -253,7 +323,7 @@
             "height": 524
         },
         "background": null,
-        "hash": "59dca43a420b"
+        "hash": "b0c27f1a6492"
     },
     "/images/projects/insurance-data.png": {
         "width": 2611,
@@ -261,23 +331,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/insurance-data-240.webp"
+                "src": "/images/gen/projects/insurance-data-240.webp",
+                "avif": "/images/gen/projects/insurance-data-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/insurance-data-480.webp"
+                "src": "/images/gen/projects/insurance-data-480.webp",
+                "avif": "/images/gen/projects/insurance-data-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/insurance-data-720.webp"
+                "src": "/images/gen/projects/insurance-data-720.webp",
+                "avif": "/images/gen/projects/insurance-data-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/insurance-data-1080.webp"
+                "src": "/images/gen/projects/insurance-data-1080.webp",
+                "avif": "/images/gen/projects/insurance-data-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/insurance-data-1600.webp"
+                "src": "/images/gen/projects/insurance-data-1600.webp",
+                "avif": "/images/gen/projects/insurance-data-1600.avif"
             }
         ],
         "full": {
@@ -286,7 +361,7 @@
             "height": 1256
         },
         "background": "#0f256e",
-        "hash": "33865b5b7e5c"
+        "hash": "53b1294efe13"
     },
     "/images/projects/journeyai-dashboard.png": {
         "width": 1440,
@@ -294,23 +369,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/journeyai-dashboard-240.webp"
+                "src": "/images/gen/projects/journeyai-dashboard-240.webp",
+                "avif": "/images/gen/projects/journeyai-dashboard-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/journeyai-dashboard-480.webp"
+                "src": "/images/gen/projects/journeyai-dashboard-480.webp",
+                "avif": "/images/gen/projects/journeyai-dashboard-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/journeyai-dashboard-720.webp"
+                "src": "/images/gen/projects/journeyai-dashboard-720.webp",
+                "avif": "/images/gen/projects/journeyai-dashboard-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/journeyai-dashboard-1080.webp"
+                "src": "/images/gen/projects/journeyai-dashboard-1080.webp",
+                "avif": "/images/gen/projects/journeyai-dashboard-1080.avif"
             },
             {
                 "w": 1440,
-                "src": "/images/gen/projects/journeyai-dashboard-1440.webp"
+                "src": "/images/gen/projects/journeyai-dashboard-1440.webp",
+                "avif": "/images/gen/projects/journeyai-dashboard-1440.avif"
             }
         ],
         "full": {
@@ -319,7 +399,7 @@
             "height": 960
         },
         "background": null,
-        "hash": "ca08d30d5454"
+        "hash": "673efee6acc0"
     },
     "/images/projects/operating-system.webp": {
         "width": 828,
@@ -327,19 +407,23 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/operating-system-240.webp"
+                "src": "/images/gen/projects/operating-system-240.webp",
+                "avif": "/images/gen/projects/operating-system-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/operating-system-480.webp"
+                "src": "/images/gen/projects/operating-system-480.webp",
+                "avif": "/images/gen/projects/operating-system-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/operating-system-720.webp"
+                "src": "/images/gen/projects/operating-system-720.webp",
+                "avif": "/images/gen/projects/operating-system-720.avif"
             },
             {
                 "w": 828,
-                "src": "/images/gen/projects/operating-system-828.webp"
+                "src": "/images/gen/projects/operating-system-828.webp",
+                "avif": "/images/gen/projects/operating-system-828.avif"
             }
         ],
         "full": {
@@ -348,7 +432,7 @@
             "height": 466
         },
         "background": null,
-        "hash": "9f5d96c7d61e"
+        "hash": "6fd1298b0b42"
     },
     "/images/projects/personal-website.PNG": {
         "width": 1440,
@@ -356,23 +440,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/personal-website-240.webp"
+                "src": "/images/gen/projects/personal-website-240.webp",
+                "avif": "/images/gen/projects/personal-website-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/personal-website-480.webp"
+                "src": "/images/gen/projects/personal-website-480.webp",
+                "avif": "/images/gen/projects/personal-website-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/personal-website-720.webp"
+                "src": "/images/gen/projects/personal-website-720.webp",
+                "avif": "/images/gen/projects/personal-website-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/personal-website-1080.webp"
+                "src": "/images/gen/projects/personal-website-1080.webp",
+                "avif": "/images/gen/projects/personal-website-1080.avif"
             },
             {
                 "w": 1440,
-                "src": "/images/gen/projects/personal-website-1440.webp"
+                "src": "/images/gen/projects/personal-website-1440.webp",
+                "avif": "/images/gen/projects/personal-website-1440.avif"
             }
         ],
         "full": {
@@ -381,7 +470,7 @@
             "height": 810
         },
         "background": null,
-        "hash": "0d93759f9c86"
+        "hash": "ce9a9cd2dee5"
     },
     "/images/projects/projectile-motion-copy.png": {
         "width": 447,
@@ -389,11 +478,13 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/projectile-motion-copy-240.webp"
+                "src": "/images/gen/projects/projectile-motion-copy-240.webp",
+                "avif": "/images/gen/projects/projectile-motion-copy-240.avif"
             },
             {
                 "w": 447,
-                "src": "/images/gen/projects/projectile-motion-copy-447.webp"
+                "src": "/images/gen/projects/projectile-motion-copy-447.webp",
+                "avif": "/images/gen/projects/projectile-motion-copy-447.avif"
             }
         ],
         "full": {
@@ -402,7 +493,7 @@
             "height": 254
         },
         "background": null,
-        "hash": "98d8f451a3aa"
+        "hash": "d675a3f7455d"
     },
     "/images/projects/rate-limiter.png": {
         "width": 2400,
@@ -410,23 +501,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/rate-limiter-240.webp"
+                "src": "/images/gen/projects/rate-limiter-240.webp",
+                "avif": "/images/gen/projects/rate-limiter-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/rate-limiter-480.webp"
+                "src": "/images/gen/projects/rate-limiter-480.webp",
+                "avif": "/images/gen/projects/rate-limiter-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/rate-limiter-720.webp"
+                "src": "/images/gen/projects/rate-limiter-720.webp",
+                "avif": "/images/gen/projects/rate-limiter-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/rate-limiter-1080.webp"
+                "src": "/images/gen/projects/rate-limiter-1080.webp",
+                "avif": "/images/gen/projects/rate-limiter-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/rate-limiter-1600.webp"
+                "src": "/images/gen/projects/rate-limiter-1600.webp",
+                "avif": "/images/gen/projects/rate-limiter-1600.avif"
             }
         ],
         "full": {
@@ -435,7 +531,7 @@
             "height": 1500
         },
         "background": "#111315",
-        "hash": "369a82f350c3"
+        "hash": "3e649176117c"
     },
     "/images/projects/rental-booking-system.png": {
         "width": 1000,
@@ -464,7 +560,7 @@
             "height": 1525
         },
         "background": "#181c1f",
-        "hash": "c92169b7d0d1"
+        "hash": "b5eddf5b7c00"
     },
     "/images/projects/social-media.webp": {
         "width": 1480,
@@ -472,23 +568,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/social-media-240.webp"
+                "src": "/images/gen/projects/social-media-240.webp",
+                "avif": "/images/gen/projects/social-media-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/social-media-480.webp"
+                "src": "/images/gen/projects/social-media-480.webp",
+                "avif": "/images/gen/projects/social-media-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/social-media-720.webp"
+                "src": "/images/gen/projects/social-media-720.webp",
+                "avif": "/images/gen/projects/social-media-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/social-media-1080.webp"
+                "src": "/images/gen/projects/social-media-1080.webp",
+                "avif": "/images/gen/projects/social-media-1080.avif"
             },
             {
                 "w": 1480,
-                "src": "/images/gen/projects/social-media-1480.webp"
+                "src": "/images/gen/projects/social-media-1480.webp",
+                "avif": "/images/gen/projects/social-media-1480.avif"
             }
         ],
         "full": {
@@ -497,7 +598,7 @@
             "height": 987
         },
         "background": null,
-        "hash": "6109b481b41e"
+        "hash": "9248bb1ab2dd"
     },
     "/images/projects/solar-system.jfif": {
         "width": 3000,
@@ -505,23 +606,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/solar-system-240.webp"
+                "src": "/images/gen/projects/solar-system-240.webp",
+                "avif": "/images/gen/projects/solar-system-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/solar-system-480.webp"
+                "src": "/images/gen/projects/solar-system-480.webp",
+                "avif": "/images/gen/projects/solar-system-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/solar-system-720.webp"
+                "src": "/images/gen/projects/solar-system-720.webp",
+                "avif": "/images/gen/projects/solar-system-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/solar-system-1080.webp"
+                "src": "/images/gen/projects/solar-system-1080.webp",
+                "avif": "/images/gen/projects/solar-system-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/solar-system-1600.webp"
+                "src": "/images/gen/projects/solar-system-1600.webp",
+                "avif": "/images/gen/projects/solar-system-1600.avif"
             }
         ],
         "full": {
@@ -530,7 +636,7 @@
             "height": 1350
         },
         "background": null,
-        "hash": "eca0bdc478c5"
+        "hash": "51a1d2dfca91"
     },
     "/images/projects/text-adventure-game.png": {
         "width": 1397,
@@ -538,23 +644,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/text-adventure-game-240.webp"
+                "src": "/images/gen/projects/text-adventure-game-240.webp",
+                "avif": "/images/gen/projects/text-adventure-game-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/text-adventure-game-480.webp"
+                "src": "/images/gen/projects/text-adventure-game-480.webp",
+                "avif": "/images/gen/projects/text-adventure-game-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/text-adventure-game-720.webp"
+                "src": "/images/gen/projects/text-adventure-game-720.webp",
+                "avif": "/images/gen/projects/text-adventure-game-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/text-adventure-game-1080.webp"
+                "src": "/images/gen/projects/text-adventure-game-1080.webp",
+                "avif": "/images/gen/projects/text-adventure-game-1080.avif"
             },
             {
                 "w": 1397,
-                "src": "/images/gen/projects/text-adventure-game-1397.webp"
+                "src": "/images/gen/projects/text-adventure-game-1397.webp",
+                "avif": "/images/gen/projects/text-adventure-game-1397.avif"
             }
         ],
         "full": {
@@ -563,7 +674,7 @@
             "height": 846
         },
         "background": null,
-        "hash": "d6c369444714"
+        "hash": "13a0596998b1"
     },
     "/images/projects/work-log-summarizer.png": {
         "width": 2400,
@@ -571,23 +682,28 @@
         "variants": [
             {
                 "w": 240,
-                "src": "/images/gen/projects/work-log-summarizer-240.webp"
+                "src": "/images/gen/projects/work-log-summarizer-240.webp",
+                "avif": "/images/gen/projects/work-log-summarizer-240.avif"
             },
             {
                 "w": 480,
-                "src": "/images/gen/projects/work-log-summarizer-480.webp"
+                "src": "/images/gen/projects/work-log-summarizer-480.webp",
+                "avif": "/images/gen/projects/work-log-summarizer-480.avif"
             },
             {
                 "w": 720,
-                "src": "/images/gen/projects/work-log-summarizer-720.webp"
+                "src": "/images/gen/projects/work-log-summarizer-720.webp",
+                "avif": "/images/gen/projects/work-log-summarizer-720.avif"
             },
             {
                 "w": 1080,
-                "src": "/images/gen/projects/work-log-summarizer-1080.webp"
+                "src": "/images/gen/projects/work-log-summarizer-1080.webp",
+                "avif": "/images/gen/projects/work-log-summarizer-1080.avif"
             },
             {
                 "w": 1600,
-                "src": "/images/gen/projects/work-log-summarizer-1600.webp"
+                "src": "/images/gen/projects/work-log-summarizer-1600.webp",
+                "avif": "/images/gen/projects/work-log-summarizer-1600.avif"
             }
         ],
         "full": {
@@ -596,6 +712,6 @@
             "height": 1500
         },
         "background": "#111315",
-        "hash": "1fc6353c820d"
+        "hash": "5f76fc02c3fa"
     }
 }

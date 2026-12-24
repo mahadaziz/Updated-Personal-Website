@@ -227,14 +227,21 @@
     background: var(--backdrop, #000);
 }
 
-.wall-picture > img {
+.wall-picture img {
+    /*
+     * A phone may be handed a copy with the top and bottom already cut off (WallPicture.phone in
+     * wall.tsx). That copy has its own shape and less cropping left to do, and with those two
+     * numbers the same formula draws it exactly where the whole picture would be.
+     */
+    --shape: var(--phone-ratio, var(--ratio));
+    --crop-y: var(--phone-zoom-y, var(--zoom-y));
     /* How wide the picture is when it is exactly as tall as its frame. */
-    --at-full-height: calc(100cqh * var(--ratio));
+    --at-full-height: calc(100cqh * var(--shape));
     --img-w: max(
         min(calc(100cqw * var(--zoom-x)), var(--at-full-height)),
-        min(calc(var(--at-full-height) * var(--zoom-y)), 100cqw)
+        min(calc(var(--at-full-height) * var(--crop-y)), 100cqw)
     );
-    --img-h: calc(var(--img-w) / var(--ratio));
+    --img-h: calc(var(--img-w) / var(--shape));
 
     position: absolute;
     top: max(calc((100cqh - var(--img-h)) / 2), calc((100cqh - var(--img-h)) * var(--focus)));
@@ -242,6 +249,13 @@
     width: var(--img-w);
     max-width: none;
     height: var(--img-h);
+}
+
+@media (width >= 48rem) {
+    .wall-picture img {
+        --shape: var(--ratio);
+        --crop-y: var(--zoom-y);
+    }
 }
 
 .wall-label,

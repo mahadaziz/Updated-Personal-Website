@@ -1,8 +1,9 @@
 // Static export cannot resize images at request time, so this script does it ahead of time.
 //
-// Originals live in assets/images (never deployed). For each one it writes WebP copies at a few
-// widths plus a full-size copy to public/images/gen, and records them in
-// src/data/images.generated.json, which <Picture> reads to build srcset.
+// Originals live in assets/images (never deployed). For each one it writes copies at a few widths
+// plus a full-size copy to public/images/gen, and records them in src/data/images.generated.json,
+// which <Picture> reads to build srcset. Each width is written twice: as AVIF, which most browsers
+// take and which is a third to a half smaller, and as WebP for the ones that cannot read AVIF.
 //
 // It runs before every build and is a no-op when nothing changed, so adding a picture is:
 // drop the original in assets/images, reference it from src/data, build.
@@ -17,10 +18,20 @@ const outDir = path.join(root, 'public', 'images', 'gen')
 const manifestPath = path.join(root, 'src', 'data', 'images.generated.json')
 
 // Bump when the encoding settings below change, to regenerate everything.
-const RECIPE = 4
+const RECIPE = 5
 const WIDTHS = [240, 480, 720, 1080, 1600]
 const FULL_MAX_WIDTH = 2400
 const PHOTO_FORMATS = new Set(['jpeg', 'jpg'])
+
+// Pictures that a phone only ever shows part of get a second set of copies with the rest cut off.
+// The main picture of the wall is no taller than 4:5 on a phone, so the 9:16 portrait always loses
+// its top and bottom there, and leaving them out of the file makes the first picture a phone
+// fetches a quarter smaller. `ratio` is the width over height that is kept: a little taller than
+// 4:5, so nothing a phone can show is missing. `focus` is which part survives, and has to be the
+// number the wall crops by (0 keeps the top, 0.5 the middle); hero.tsx checks that it is.
+const PHONE_CROPS = {
+    '/images/profilepic.jpg': { ratio: 0.78, focus: 0.42 },
+}
 
 const walk = (dir) =>
     readdirSync(dir).flatMap((name) => {
@@ -56,6 +67,12 @@ const edgeColour = async (sharp, input) => {
     return spread < 12 ? toHex({ r: mean[0], g: mean[1], b: mean[2] }) : null
 }
 
+/** Every file an image's manifest entry points at. */
+const outputsOf = (entry) =>
+    [...entry.variants, ...(entry.phone?.variants ?? [])]
+        .flatMap((v) => (v.avif ? [v.src, v.avif] : [v.src]))
+        .concat(entry.full.src)
+
 const previous = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {}
 const manifest = {}
 let sharp = null
@@ -65,10 +82,13 @@ for (const file of walk(sourceDir).sort()) {
     const relative = path.relative(sourceDir, file).split(path.sep).join('/')
     const key = `/images/${relative}`
     const stem = relative.replace(/\.[^.]+$/, '').toLowerCase()
-    const hash = createHash('sha1').update(readFileSync(file)).update(String(RECIPE)).digest('hex').slice(0, 12)
+    const crop = PHONE_CROPS[key]
+    const hasher = createHash('sha1').update(readFileSync(file)).update(String(RECIPE))
+    if (crop) hasher.update(JSON.stringify(crop))
+    const hash = hasher.digest('hex').slice(0, 12)
 
     const known = previous[key]
-    const outputs = known ? [...known.variants.map((v) => v.src), known.full.src] : []
+    const outputs = known ? outputsOf(known) : []
     if (known?.hash === hash && outputs.every((src) => existsSync(path.join(root, 'public', src)))) {
         manifest[key] = known
         continue
@@ -88,44 +108,78 @@ for (const file of walk(sourceDir).sort()) {
               { ...lossy, preset: 'text' },
               { lossless: true, effort: 6 },
           ]
-    const write = async (w, src, options = candidates) => {
+    // AVIF at these settings looks the same as the WebP copy beside it: checked by eye on the
+    // portrait and on the small text in the diagrams, which keep full colour detail (4:4:4).
+    const avif = isPhoto
+        ? { quality: 50, effort: 6, chromaSubsampling: '4:2:0' }
+        : { quality: 70, effort: 6, chromaSubsampling: '4:4:4' }
+    const save = (src, buffer) => {
         const target = path.join(root, 'public', src)
         mkdirSync(path.dirname(target), { recursive: true })
-        const buffers = await Promise.all(
-            options.map((o) => sharp(file).rotate().resize({ width: w }).webp(o).toBuffer()),
-        )
-        writeFileSync(
-            target,
-            buffers.reduce((a, b) => (b.length < a.length ? b : a)),
-        )
+        writeFileSync(target, buffer)
         written++
+    }
+    /** The original the right way up, or one region of it. */
+    const source = (region) => (region ? sharp(file).rotate().extract(region) : sharp(file).rotate())
+    const webpOf = async (w, options = candidates, region) => {
+        const buffers = await Promise.all(options.map((o) => source(region).resize({ width: w }).webp(o).toBuffer()))
+        return buffers.reduce((a, b) => (b.length < a.length ? b : a))
     }
 
     const widths = [...new Set([...WIDTHS.filter((w) => w < width), Math.min(width, WIDTHS.at(-1))])]
-    const variants = []
-    for (const w of widths) {
-        const src = `/images/gen/${stem}-${w}.webp`
-        await write(w, src)
-        variants.push({ w, src })
+    /** Writes the picture, or a region of it, at every width and returns what the manifest says about them. */
+    const copiesOf = async (name, region) => {
+        const copies = []
+        for (const w of widths) {
+            copies.push({
+                w,
+                webp: await webpOf(w, candidates, region),
+                avif: await source(region).resize({ width: w }).avif(avif).toBuffer(),
+            })
+        }
+        // All of the widths are offered as AVIF or none are, so the browser chooses among the same
+        // widths either way. Flat artwork that WebP stores losslessly can come out smaller as it is.
+        const total = (format) => copies.reduce((sum, copy) => sum + copy[format].length, 0)
+        const withAvif = total('avif') < total('webp')
+        return copies.map((copy) => {
+            const src = `/images/gen/${name}-${copy.w}.webp`
+            save(src, copy.webp)
+            if (!withAvif) return { w: copy.w, src }
+            const avifSrc = `/images/gen/${name}-${copy.w}.avif`
+            save(avifSrc, copy.avif)
+            return { w: copy.w, src, avif: avifSrc }
+        })
+    }
+
+    const variants = await copiesOf(stem)
+
+    let phone
+    if (crop) {
+        const kept = Math.min(height, Math.round(width / crop.ratio))
+        const region = { left: 0, top: Math.round((height - kept) * crop.focus), width, height: kept }
+        phone = { width, height: kept, focus: crop.focus, variants: await copiesOf(`${stem}-phone`, region) }
     }
 
     const fullWidth = Math.min(width, FULL_MAX_WIDTH)
     const fullSrc = `/images/gen/${stem}-full.webp`
-    await write(fullWidth, fullSrc, isPhoto ? [{ quality: 86, effort: 6 }] : candidates)
+    save(fullSrc, await webpOf(fullWidth, isPhoto ? [{ quality: 86, effort: 6 }] : candidates))
 
     manifest[key] = {
         width,
         height,
         variants,
         full: { src: fullSrc, width: fullWidth, height: Math.round((fullWidth / width) * height) },
+        ...(phone ? { phone } : {}),
         background: await edgeColour(sharp, file),
         hash,
     }
-    console.log(`images: ${key} → ${widths.join(', ')}, full ${fullWidth}`)
+    console.log(
+        `images: ${key} → ${widths.join(', ')}${variants[0].avif ? ' (AVIF and WebP)' : ' (WebP only)'}, full ${fullWidth}${phone ? ', and cropped for phones' : ''}`,
+    )
 }
 
 // Drop generated files whose original is gone.
-const wanted = new Set(Object.values(manifest).flatMap((m) => [...m.variants.map((v) => v.src), m.full.src]))
+const wanted = new Set(Object.values(manifest).flatMap(outputsOf))
 if (existsSync(outDir)) {
     for (const file of walk(outDir)) {
         const src = '/' + path.relative(path.join(root, 'public'), file).split(path.sep).join('/')
