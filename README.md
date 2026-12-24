@@ -4,7 +4,7 @@ Welcome to my personal website project! This repository contains the code for my
 
 The website is built using [Next.js](https://nextjs.org/) as the build tool, [Shadcn UI](https://ui.shadcn.com/) as the JavaScript library for building user interfaces, [Tailwind CSS](https://tailwindcss.com/) for styling, and [TypeScript](https://www.typescriptlang.org/) for type checking and improved developer experience.
 
-The website is hosted on [https://mahadaziz.com/](https://mahadaziz.com/), and you can visit it to see the live version.
+The website is hosted on [https://www.mahadaziz.com/](https://www.mahadaziz.com/), and you can visit it to see the live version.
 
 [![CodeQL](https://github.com/mahadaziz/Updated-Personal-Website/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/mahadaziz/Updated-Personal-Website/actions/workflows/github-code-scanning/codeql)
 [![🛡️ GitGuardian scan](https://github.com/mahadaziz/Updated-Personal-Website/actions/workflows/gitguardian.yml/badge.svg)](https://github.com/mahadaziz/Updated-Personal-Website/actions/workflows/gitguardian.yml)
