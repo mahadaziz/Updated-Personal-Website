@@ -91,9 +91,19 @@ const tileVariables = (desktop: Rect, phone: Rect, slot: number) =>
         '--slot': slot,
     }) as CSSProperties
 
-/** Tells the browser how wide a tile is drawn, so it fetches a copy of the picture to suit. */
-const sizesFor = (desktop: Rect, phone: Rect) =>
-    `(min-width: 64rem) ${Math.ceil(desktop.w * 0.6)}vw, (min-width: 48rem) ${Math.ceil(desktop.w * 0.96)}vw, ${Math.ceil(phone.w * 0.94)}vw`
+/**
+ * Tells the browser how wide a tile's picture is drawn, so it fetches a copy to suit.
+ *
+ * The phone width is worked out exactly, because a rough share of the screen came out a few pixels
+ * over what the 240 and 720 copies cover, and phones fetched the next size up for nothing. The wall
+ * is the screen less the page's padding (1rem a side) and its own (--wall-gap, 6px), and a picture
+ * is one more gap narrower than its tile.
+ */
+const sizesFor = (desktop: Rect, phone: Rect) => {
+    const phoneWidth = `calc((100vw - 2rem - 6px) * ${(phone.w / 100).toFixed(4)} - 6px)`
+
+    return `(min-width: 64rem) ${Math.ceil(desktop.w * 0.6)}vw, (min-width: 48rem) ${Math.ceil(desktop.w * 0.96)}vw, ${phoneWidth}`
+}
 
 const LayoutThumbnail = ({ rects }: { rects: Rect[] }) => (
     <svg aria-hidden viewBox={`0 0 100 ${WALL_HEIGHT}`} className="h-4.5 w-auto" fill="currentColor">
