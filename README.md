@@ -123,7 +123,7 @@ The project structure is as follows:
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE). It began from a personal website template by BadEnd, whose copyright notice is kept in the licence file.
 
 Happy coding! 🚀
 
