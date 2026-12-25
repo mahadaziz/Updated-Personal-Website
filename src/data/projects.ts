@@ -10,7 +10,8 @@ status: {
 }
 demo: 'https://example.com' - Optional link to a live demo. Lights the project's red tally.
 note: 'Note' - A note for the project. (e.g. In development, Coming Soon)
-isFeatured: true - Show the project on the home page wall and in the featured section.
+isFeatured: true - Show the project in the featured section. The wall on the home page has room for seven
+    of them: the isFullWidth ones first, then the rest in the order they are listed here.
 isFullWidth: true - Give the project one of the larger tiles on the wall.
 */
 
@@ -113,122 +114,13 @@ export const projects: Project[] = [
     },
     {
         title: 'Personal Website',
-        description: 'My personal website built with Next.js, TypeScript, shadcn/ui, and Tailwind CSS.',
+        description:
+            'This site: a statically exported Next.js 16 portfolio whose home page is a wall of tiles modelled on the broadcast multiviewers I wrote software for at Evertz. The wall has three layouts, and its tiles swap by dragging on a desktop, with Move buttons from the keyboard, or by tapping a strip of pictures on a phone, so every arrangement is reachable without a mouse. Red marks a project with a live demo and green marks availability, and neither is signalled by colour alone, in light and dark themes that meet WCAG AA contrast with motion that respects the reduced-motion setting. One variable font, Archivo, sets the wide name, the condensed labels and the reading text from its width axis. A build step with sharp writes AVIF and WebP copies of the pictures at several widths, plus a portrait cropped for phones, and the styles travel inside the page instead of as a separate file. On a throttled phone test (Slow 4G with a 4x CPU slowdown) the largest picture appears in about 2.4 seconds, down from 3.5, and Lighthouse scores accessibility at 100. Built with React 19, TypeScript, Tailwind CSS 4 and shadcn/ui.',
         image: '/images/projects/personal-website.PNG',
         status: {
             text: 'View Source',
             link: 'https://github.com/mahadaziz/Updated-Personal-Website',
         },
-        isFeatured: false,
-    },
-    {
-        title: '2048',
-        description:
-            'Used a Model-View-Controller design pattern in Java to create a text-based version of the mobile game 2048.',
-        image: '/images/projects/2048-game-copy.png',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/2048',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'OpenGL Computer Graphics Projects',
-        description:
-            'Created various computer graphics projects using OpenGL and GLAD to simulate the orbits of planets around the sun in our solar system and the lighting effects of a disco ball.',
-        image: '/images/projects/solar-system.jfif',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/OpenGL-Projects',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'Operating System C Projects',
-        description:
-            'Created various C programs related to working with operating systems such as making an implementation of various disk scheduling algorithms. It reads disk access requests from a binary file (request.bin) and schedules them using different algorithms to determine the total head movement required to service all requests.',
-        image: '/images/projects/operating-system.webp',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/C-Projects',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'Cinema Database',
-        description:
-            'Created a cinema database in C# that is used for running a cinema. Involves buying tickets for various movies that are playing in a movie theater.',
-        image: '/images/projects/cinema.jpg',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/CinemaDatabase',
-        },
-        isFeatured: false,
-    },
-    {
-        title: '2D Motion Simulator',
-        description:
-            'Created a simulation of a shape that is moving through 2D space. Displays a graph for distance, velocity, and acceleration. The created simulations are similar to the ones used for video game physics and animations.',
-        image: '/images/projects/projectile-motion-copy.png',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/2D-Motion-Simulator',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'Insurance Database',
-        description:
-            'Created an insurance database in Java that is used for managing car and home insurance. Involves contracts, plans, and management for multiple people.',
-        image: '/images/projects/insurance-data.png',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/Insurance-Database',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'Course Database',
-        description:
-            'Created a course database in Java that is used for course enrollment. Involves multiple courses and allows enrollment for multiple people.',
-        image: '/images/projects/course-data.jpg',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/Course-Database',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'Python Algorithms',
-        description:
-            'Created multiple software sorting, searching and tree algorithms such as quicksort, BFS, DFS, Red-Black Trees and then ran numerous tests to measure their runtimes. Added optimizations to the sorting algorithms to improve their performance. Then created modified functions such as printing a path from one node to every other node, or printing the path between two nodes. For the tree algorithms, created other algorithms that check if a graph has cycles or if it is connected.',
-        image: '/images/projects/algorithm.webp',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/Python-Algorithms',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'Text Adventure Game',
-        description:
-            'Created a text-based adventure game in Java where the user gets to play through three games. The three games are a typing test, maze, and a mini game similar to Battleship.',
-        image: '/images/projects/text-adventure-game.png',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/Text-Adventure-Game',
-        },
-        isFeatured: false,
-    },
-    {
-        title: 'Social Media Clone',
-        description:
-            'Created a social media clone with fully functional features similar to other social media like Facebook. Created and fully developed both the front end in HTML, JavaScript, and CSS and the backend database created using Django.',
-        image: '/images/projects/social-media.webp',
-        status: {
-            text: 'View Source',
-            link: 'https://github.com/mahadaziz/CS1XA3/tree/master/Project03',
-        },
-        isFeatured: false,
+        isFeatured: true,
     },
 ]
