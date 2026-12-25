@@ -10,6 +10,7 @@ const description =
 export const metadata: Metadata = {
     title,
     description,
+    alternates: { canonical: '/projects' },
     openGraph: {
         title,
         description,
