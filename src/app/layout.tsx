@@ -1,5 +1,6 @@
 import { ThemeProvider } from '@/components/theme-provider'
 import { BASE_URL, OPEN_GRAPH_IMAGE, OPEN_GRAPH_IMAGE_SIZE } from '@/config'
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Archivo } from 'next/font/google'
 import { ReactNode } from 'react'
@@ -108,6 +109,8 @@ const RootLayout = ({ children }: RootLayoutProps) => {
                 <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
                     {children}
                 </ThemeProvider>
+                {/* Counts page views on Vercel, without cookies. It fetches its script after the page is up. */}
+                <Analytics />
             </body>
         </html>
     )
