@@ -12,6 +12,9 @@ export const contact = [
     {
         icon: 'icon-[tabler--mail]',
         label: 'Email',
+        // Shown in place of the label on the contact section, for anyone whose browser has no mail
+        // app to open.
+        text: 'azizmahad@gmail.com',
         link: 'mailto:azizmahad@gmail.com',
     },
 ]
