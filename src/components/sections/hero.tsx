@@ -98,11 +98,18 @@ export const Hero = () => {
                                 Open to full-stack, front-end &amp; AI engineering roles
                             </span>
                         </NextLink>
-                        <p className="measure text-[1.0625rem] leading-[1.6] xl:text-lg xl:leading-[1.6]">
-                            Full-stack developer (React, TypeScript, Python) who builds real-time software and the AI
-                            agent workflows that help ship it. Most recently a Junior Software Engineer at Evertz
-                            Microsystems, where I merged 140 pull requests across live broadcast video tools.
-                        </p>
+                        <div className="flex flex-col gap-3">
+                            <p className="measure text-[1.0625rem] leading-[1.6] xl:text-lg xl:leading-[1.6]">
+                                Full-stack developer (React, TypeScript, Python) who builds real-time software and the
+                                AI agent workflows that help ship it. Most recently a Junior Software Engineer at Evertz
+                                Microsystems, where I merged 140 pull requests across live broadcast video tools.
+                            </p>
+                            {/* Two pieces that each stay whole, so a narrow column breaks between them. */}
+                            <p className="measure text-[0.9375rem] leading-normal text-ink-2">
+                                <span className="inline-block">Based in the Greater Toronto Area.</span>{' '}
+                                <span className="inline-block">U.S. and Canadian citizen.</span>
+                            </p>
+                        </div>
                     </div>
                     <div className="hero-actions">
                         <Button asChild className="col-span-2">
