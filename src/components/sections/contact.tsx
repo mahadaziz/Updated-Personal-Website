@@ -43,7 +43,7 @@ export const Contact = ({ level = 2 }: ContactProps) => {
                                     className="flex h-12 items-center gap-2.5 rounded-md border border-line-strong px-4 text-[1.0625rem] font-semibold transition-shadow duration-150 hover:shadow-[0_0_0_2px_var(--ready)]"
                                 >
                                     <span aria-hidden className={`${item.icon} size-6`} />
-                                    {item.label}
+                                    {item.text ?? item.label}
                                 </a>
                             </li>
                         ))}
