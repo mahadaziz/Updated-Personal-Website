@@ -15,20 +15,4 @@ export const experience = [
         description:
             'Shipped fixes and features across 15+ broadcast web apps (playout, logger, media, provisioning, storage and jobs) and shared React component libraries. Restored live WebRTC streaming for both direct and proxied clients on a shared canvas, added MJPEG and WebRTC signal previews to the cloud router app, and built drag-and-drop file uploads with RESTful endpoints for secure media transfer. Triaged and resolved 150+ feature requests and bugs across React, TypeScript, and Flask codebases over a two-year co-op rotation. Authored technical documentation and mentored two interns through code reviews and pairing sessions, accelerating their ramp onto the codebase.',
     },
-    {
-        role: 'Summer Sales Intern',
-        organization: 'JTI-Macdonald Corp.',
-        date: 'May 2021 - August 2021',
-        location: 'Mississauga, Ontario, Canada',
-        description:
-            'Provided support to the Compliance Manager ensuring that all JTI customers and suppliers fully comply with Canadian regulations. Created scan data reports and analyzed JTI performance at retailers’ sites for the Gift Card reward program. Developed multitasking skills by helping other Key Account managers with ad hoc requests.',
-    },
-    {
-        role: 'Retail Sales Associate',
-        organization: 'The Water Store',
-        date: 'October 2018 - April 2022',
-        location: 'Milton, Ontario, Canada',
-        description:
-            'Managed all retail duties including cashier work, restocking, and dealing with customers. Trained and mentored new employees on day-to-day operations. Handled all store operations independently including opening and closing. Promoted customer loyalty and consistent sales by delivering friendly service and knowledgeable assistance.',
-    },
 ]

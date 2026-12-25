@@ -64,7 +64,7 @@ export const About = ({ level = 2 }: AboutProps) => {
                 <div className="flex measure flex-col gap-5 text-[1.0625rem] leading-[1.65]">
                     <p>
                         Full-stack developer (React, TypeScript, Python) who builds real-time software and the AI agent
-                        workflows that help ship it. For over three years at Evertz Microsystems I built tools that
+                        workflows that help ship it. For over four years at Evertz Microsystems I built tools that
                         broadcasters use to monitor and control live video, from React/TypeScript editors and an
                         Electron desktop app down to the async Python drivers that talk to the hardware. I merged 140
                         pull requests across 7 repositories, owned a hardware integration end to end, and grew its
@@ -79,7 +79,8 @@ export const About = ({ level = 2 }: AboutProps) => {
                             <Lamp tally="ready" className="mr-1.5 mb-px ml-1" />
                             open to new roles
                         </span>{' '}
-                        in full-stack, front-end and AI engineering.{' '}
+                        in full-stack, front-end and AI engineering. I&apos;m based in the Greater Toronto Area and
+                        I&apos;m a U.S. and Canadian citizen.{' '}
                         <NextLink href="/contact" className="text-link font-semibold">
                             Let&apos;s talk
                         </NextLink>
